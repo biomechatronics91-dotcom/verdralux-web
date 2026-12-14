@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>verdralux four · tú eliges la semilla. él hace el resto.</title>
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<meta name="description" content="VERDRALUX Four: cultivo automático en casa. Vidrio conmutable, cuatro módulos, cápsulas de semilla y una app con IA que vigila, actúa y te avisa cuando está lista. Solo adultos.">
+<meta name="theme-color" content="#080808">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="verdralux four · tú eliges la semilla. él hace el resto."><meta property="og:description" content="Cultivo automático en casa: vidrio, aluminio, luz y una IA que te avisa cuando está lista. Solo adultos."><meta property="og:image" content="https://verdralux.netlify.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<noscript><style>.pre{display:none!important}.rv,.split .w span,.img img,#manifest .w,.hero h1 .l span,.phone .v-scr-w:first-of-type{opacity:1!important;transform:none!important}body.lock{overflow:auto!important}[hidden]{display:none!important}
+</style></noscript>
+<style>
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format("woff2")}
+:root{--bg:#080808;--bg2:#0E0E0E;--sur:#131313;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.22);--ink:#F1F0EB;--ink2:#CFCDC6;--mute:#8C8A84;--acc:#C7F03C;--acc2:#FF4A1F;--blue:#4D9FFF;--serif:"Anton",Impact,sans-serif;--sans:"Space Grotesk",system-ui,sans-serif;--gut:clamp(20px,4.5vw,72px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:hidden}
+body.lock{overflow:hidden}
+::selection{background:var(--acc);color:#0A0A0A}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:var(--serif);font-weight:400;text-transform:lowercase;letter-spacing:.005em;line-height:.9;margin:0}
+h1{font-size:clamp(54px,10.6vw,176px)}h2{font-size:clamp(46px,7.4vw,124px)}h3{font-size:clamp(28px,3.2vw,48px);line-height:1}
+em{font-style:normal;color:var(--acc)}
+.wrap{padding-inline:var(--gut);max-width:1760px;margin:0 auto}
+.kick{font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:var(--acc)}
+.kick.n::before{display:none}
+.lede{font-size:clamp(18px,1.55vw,24px);line-height:1.4;color:var(--ink2);max-width:48ch;margin:0}
+.lede.big{font-size:clamp(22px,2.3vw,36px);line-height:1.25;color:var(--ink);max-width:30ch;font-weight:500;letter-spacing:-.01em}
+p.small{font-size:13.5px;color:var(--mute);line-height:1.55}
+.btn{display:inline-flex;align-items:center;gap:14px;font:600 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:18px 26px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);transition:background .35s var(--ease),color .35s,border-color .35s,transform .35s var(--ease);cursor:pointer;background:none}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#0A0A0A}.btn.acc:hover{background:#D8FF55}
+.btn .ar{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:currentColor;color:var(--bg);font-size:12px}
+.btn.acc .ar{background:#0A0A0A;color:var(--acc)}
+.tag{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+.tag.acc{border-color:var(--acc);color:var(--acc)}.tag.warn{border-color:var(--acc2);color:var(--acc2)}
+.tbd .raw{font:600 .62em/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);border:1px dashed var(--acc2);padding:3px 6px;border-radius:4px;vertical-align:middle}
+body:not(.review) .tbd .raw{display:none}body:not(.review) .tbd::after{content:attr(data-alt);color:var(--mute)}
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.055;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-1%,-3%)}100%{transform:translate(2%,1%)}}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--gut);transition:transform 1s var(--ease);will-change:transform}
+.pre.out{transform:translateY(-100%)}
+.pre .n{font:400 clamp(90px,18vw,260px)/.8 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.pre .w{font:700 11px/1.8 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:right}
+.pre .w b{display:block;color:var(--acc)}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(8,8,8,.72);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo svg{width:18px;height:18px}
+.links{display:flex;gap:30px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.links a{position:relative;padding:8px 0}.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}.links a:hover::after{transform:scaleX(1)}
+.links .lang{border:1px solid var(--line2);border-radius:999px;padding:7px 11px;font-size:11px}
+.nav .r{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.nav .btn{padding:13px 18px;font-size:12px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:none;position:relative;cursor:pointer}
+.burger i,.burger i::before,.burger i::after{position:absolute;left:13px;width:18px;height:1.5px;background:var(--ink);content:"";transition:transform .3s}
+.burger i{top:21px}.burger i::before{left:0;top:-5px}.burger i::after{left:0;top:5px}
+@media(max-width:980px){.links{display:none}.burger{display:block}.nav.open .links{display:flex;position:fixed;inset:76px 0 0;background:var(--bg);flex-direction:column;padding:40px var(--gut);gap:28px;font-size:22px;letter-spacing:.02em;text-transform:none}.nav .in{grid-template-columns:1fr auto}.nav .r .btn{display:none}}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:20px;z-index:200;background:var(--acc);color:#000;padding:10px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#050505}
+.hero .bg{position:absolute;inset:0}.hero .bg img,.hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.hero .bg video{opacity:0;transition:opacity 1.4s ease}.hero .bg video.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.45) 40%,rgba(5,5,5,0) 70%),linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,0) 45%)}
+@media(max-width:760px){.hero::before{background:linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.86) 40%,rgba(5,5,5,.62) 64%,rgba(5,5,5,.2) 88%,rgba(5,5,5,.1) 100%)}.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:48px;padding-top:140px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:clamp(40px,8vh,110px)}
+.hero h1{max-width:15ch}.hero h1 .l{display:block;overflow:hidden}.hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease)}.hero h1 .l:nth-child(2) span{transition-delay:.08s}
+.ready .hero h1 .l span{transform:none}
+.hero .l2{padding-left:clamp(0px,8vw,220px)}
+.hero .sub{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:clamp(30px,5vh,60px)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.hero .facts{display:flex;gap:0;border-top:1px solid var(--line);margin-top:clamp(30px,5vh,56px);padding-top:18px;font:600 11.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero .facts div{flex:1;display:flex;gap:12px;align-items:baseline}.hero .facts b{font:400 30px/1 var(--serif);color:var(--ink)}
+.hero .scroll{position:absolute;right:var(--gut);bottom:44px;z-index:2;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl;display:flex;gap:12px;align-items:center}
+.hero .scroll::after{content:"";width:1px;height:48px;background:linear-gradient(var(--acc),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.age18{white-space:nowrap;flex:none;margin-left:12px;font:700 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#0A0A0A;background:var(--acc);padding:9px 12px;border-radius:999px}
+@media(max-width:860px){.hero .sub{grid-template-columns:1fr}.hero .ctas{justify-content:flex-start}.hero .facts{flex-wrap:wrap;gap:16px}.hero .facts div{flex:1 1 40%}.hero .scroll{display:none}.hero .l2{padding-left:0}.hero .bg img,.hero .bg video{object-position:70% 50%}}
+/* chapter header */
+.ch{padding:clamp(90px,12vh,170px) 0 0}
+.chh{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(40px,6vh,80px)}
+.chh .num{font:400 clamp(56px,9vw,150px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px var(--line2);letter-spacing:-.02em}
+.chh .t h2{max-width:14ch}
+.chh .t .kick{margin-bottom:16px}
+.chh .lede{margin-top:22px}
+/* reveals */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom}.split .w span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}.split.in .w span{transform:none}
+.img{overflow:hidden;position:relative;background:var(--sur)}
+.img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.img.in img{transform:scale(1)}
+.img:hover img{transform:scale(1.03)}
+.cap{font:500 11.5px/1.5 var(--sans);letter-spacing:.06em;color:var(--mute);margin-top:12px;display:flex;justify-content:space-between;gap:20px}
+.cap b{color:var(--ink2);font-weight:600}
+/* manifesto */
+.mani{position:relative;margin-top:0;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+.mani .bg{position:absolute;inset:0}.mani .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.mani::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.9) 38%,rgba(8,8,8,.72) 58%,rgba(8,8,8,.22) 100%)}
+.mani .bg,.close .bg{z-index:0}.mani::before,.close::before{z-index:1}.mani .wrap,.close .wrap{z-index:2}.mani .wrap{position:relative;padding-block:clamp(100px,15vh,200px)}
+.mani .st{font:400 clamp(40px,6.4vw,104px)/.95 var(--serif);text-transform:lowercase;max-width:14ch}
+.mani .st .w{opacity:.18;transition:opacity .4s}.mani .st .w.on{opacity:1}
+.mani .foot{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:clamp(40px,8vh,90px);max-width:900px}
+/* house */
+.house .g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.house .a{grid-column:1/9;aspect-ratio:3/2}.house .b{grid-column:9/13;aspect-ratio:2/3;margin-top:clamp(40px,12vw,200px)}
+.house .c{grid-column:1/5;aspect-ratio:4/5;margin-top:-10vw}.house .d{grid-column:6/13;aspect-ratio:3/2;margin-top:clamp(20px,5vw,80px)}
+.house .q{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:clamp(40px,6vh,80px) 0 0;align-items:start}
+@media(max-width:860px){.house .a,.house .b,.house .c,.house .d{grid-column:1/13;margin-top:0}.house .q{grid-template-columns:1fr}}
+/* scrollytelling auto */
+.auto{background:var(--bg2);border-block:1px solid var(--line)}
+.auto .lay{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,120px);align-items:start}
+.sticky{position:sticky;top:100px;height:calc(100svh - 130px);display:grid;place-items:center}
+.phone{width:min(360px,80%);aspect-ratio:390/844;border-radius:46px;background:#000;border:1px solid #2a2a2a;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 8px #0f0f0f,0 0 0 9px #222;position:relative;overflow:hidden;transform:translateZ(0)}
+.phone .scr{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease),transform .9s var(--ease);transform:scale(1.03)}
+.phone .scr.on{opacity:1;transform:none}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:999px;background:#000;z-index:5}
+.steps{padding:12vh 0 20vh}
+.step{min-height:70svh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font:400 clamp(60px,7vw,110px)/.8 var(--serif);color:var(--acc);margin-bottom:22px}
+.step h3{font-size:clamp(34px,3.8vw,60px);max-width:14ch}
+.step p{max-width:42ch;color:var(--ink2);margin:20px 0 0;font-size:clamp(16px,1.3vw,20px)}
+.step .ps{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){.auto .lay{grid-template-columns:1fr}.sticky{position:relative;top:0;height:auto;padding:20px 0}.steps{padding:0 0 40px}.step{min-height:0;padding:40px 0;opacity:1}}
+/* app showcase */
+.app .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.app .big{grid-column:1/8;aspect-ratio:3/2}
+.app .feat{grid-column:8/13;display:grid;gap:0;align-self:stretch}
+.feat li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.feat li:last-child{border-bottom:1px solid var(--line)}
+.feat b{font:400 26px/1 var(--serif);color:var(--acc)}.feat strong{display:block;font-weight:600;font-size:17px;margin-bottom:5px}.feat span{color:var(--mute);font-size:14.5px;line-height:1.5}
+.feat{margin:0;padding:0}
+.shots{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(20px,3vw,40px)}
+.shot4{aspect-ratio:390/780;border-radius:28px;overflow:hidden;border:1px solid #262626;background:#0a0a0a;position:relative}
+.shot4 .scr{position:absolute;inset:0;transform-origin:top left}
+.shot4 figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+@media(max-width:860px){.app .big,.app .feat{grid-column:1/13}.shots{grid-template-columns:1fr 1fr}}
+/* glass pinned */
+.glass{position:relative}
+.glass .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#050505}
+.glass .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 45%;opacity:0;transition:opacity .9s ease}
+.glass .pin img.on{opacity:1}
+.glass .pin::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,5,.85),rgba(5,5,5,0) 45%),linear-gradient(90deg,rgba(5,5,5,.6),transparent 50%)}
+.glass .ui{position:absolute;left:var(--gut);right:var(--gut);bottom:48px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.glass .ui h2{font-size:clamp(44px,7vw,120px)}
+.glass .ui .st{display:grid;gap:12px;min-width:220px}
+.glass .ui .st div{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .4s}
+.glass .ui .st div i{height:1px;background:var(--line2);transition:background .4s}
+.glass .ui .st div.on{color:var(--ink)}.glass .ui .st div.on i{background:var(--acc)}
+.glass .space{height:220svh}
+.glass .lbl{position:absolute;top:110px;left:var(--gut)}
+@media(max-width:860px){.glass .ui{grid-template-columns:1fr}.glass .space{height:160svh}}
+/* details */
+.det .g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
+.det .i1{grid-column:1/5;aspect-ratio:4/5}.det .i2{grid-column:5/9;aspect-ratio:4/5}.det .i3{grid-column:9/13;aspect-ratio:4/5}
+.det .g>figure{margin:0;width:100%;align-self:start;justify-self:stretch}
+.det .spec{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(30px,5vw,70px)}
+.spec div{border-top:1px solid var(--line2);padding-top:18px}.spec b{display:block;font:400 clamp(40px,4.4vw,72px)/.9 var(--serif);margin-bottom:10px}.spec b small{font-size:.4em;color:var(--mute);letter-spacing:.02em;margin-left:4px}.spec span{font:600 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:860px){.det .i1,.det .i2,.det .i3{grid-column:1/13;margin-top:0;aspect-ratio:4/3}.det .spec{grid-template-columns:1fr 1fr}}
+/* finishes */
+.fin .row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.fin figure{margin:0}.fin .img{aspect-ratio:4/5}
+.fin .sw{display:flex;align-items:center;gap:10px;margin-top:14px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}.fin .sw i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line2)}
+@media(max-width:860px){.fin .row{grid-template-columns:1fr}}
+/* capsules horizontal */
+.caps{overflow:hidden}
+.caps .track{display:flex;gap:clamp(14px,2vw,28px);will-change:transform;padding-left:var(--gut)}
+.card{flex:0 0 min(78vw,520px);background:var(--sur);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.card .img{aspect-ratio:5/4}
+.card .b{padding:22px 24px 26px;border-top:1px solid var(--line)}
+.card .b .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.card h3{font-size:clamp(34px,3.6vw,52px);color:var(--c,var(--acc))}
+.card .s{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.card p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.card .dat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.card .dat div{font:600 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.card .dat b{display:block;font:400 22px/1 var(--serif);color:var(--ink);letter-spacing:0;margin-bottom:3px}
+.card .go{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);transition:background .3s,transform .4s var(--ease)}.card:hover .go{background:var(--acc);color:#000;transform:rotate(45deg)}
+.card.wide{flex-basis:min(90vw,760px)}.card.wide .img{aspect-ratio:16/10}
+.caps .note{margin-top:30px}
+.caps .pack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:clamp(40px,6vh,80px)}
+.caps .pack .img{aspect-ratio:4/3}
+@media(max-width:860px){.caps .pack{grid-template-columns:1fr}}
+/* collab */
+.collab{background:#060606;border-block:1px solid var(--line)}
+.collab .g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,110px);align-items:start}
+.collab ul{list-style:none;margin:30px 0 0;padding:0}
+.collab li{display:grid;grid-template-columns:3rem 1fr;gap:10px;padding:18px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.collab li:last-child{border-bottom:1px solid var(--line)}.collab li b{font:400 24px/1 var(--serif);color:var(--acc)}
+.collab .refs{margin-top:28px;font-size:13px;color:var(--mute);max-width:60ch}.collab .refs a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.collab h2 em{color:var(--acc2)}
+@media(max-width:900px){.collab .g{grid-template-columns:1fr}}
+/* trust + specs */
+.trust .g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.trust .c{border-top:1px solid var(--line2);padding-top:20px}.trust .c b{display:block;font:600 17px/1.3 var(--sans);margin-bottom:8px}.trust .c p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
+.trust .legal{margin-top:40px;padding:22px 26px;border-left:3px solid var(--acc2);background:var(--sur);font-size:14px;color:var(--ink2);max-width:80ch}
+@media(max-width:860px){.trust .g{grid-template-columns:1fr}}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,120px);align-items:start;margin-top:clamp(50px,8vh,100px)}
+.ficha dl{margin:0;display:grid;gap:0}.ficha dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}.ficha dt{color:var(--mute);font-weight:600}.ficha dd{margin:0;color:var(--ink2)}
+.ficha .cta{margin-top:26px}
+@media(max-width:860px){.ficha{grid-template-columns:1fr}.ficha dl div{grid-template-columns:110px 1fr}}
+/* viewer */
+.viewer{position:relative;aspect-ratio:16/10;background:radial-gradient(60% 70% at 50% 60%,#1a1a1a,#0a0a0a);border:1px solid var(--line);overflow:hidden;margin-top:clamp(30px,5vh,60px)}
+#v3d{position:absolute;inset:0}#v3d canvas{width:100%!important;height:100%!important;display:block}
+.vload{position:absolute;inset:0;display:grid;place-items:center;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.vtools{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:rgba(8,8,8,.7);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:999px;padding:4px}
+.seg button{font:600 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:none;border:0;color:var(--mute);padding:10px 14px;border-radius:999px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#0A0A0A}
+@media(max-width:860px){.viewer{aspect-ratio:4/5}}
+/* faq */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:600 clamp(17px,1.6vw,22px)/1.3 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}.faq summary i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);flex:none;position:relative}.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .a{padding:0 0 24px;color:var(--ink2);max-width:70ch;font-size:15.5px}.faq .a p{margin:0}
+/* close */
+.close{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;margin-top:clamp(90px,12vh,170px)}
+.close .bg{position:absolute;inset:0}.close .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.close::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.7) 45%,rgba(8,8,8,.25) 100%)}
+.close .wrap{position:relative;padding-block:clamp(90px,14vh,180px)}
+.form{max-width:560px;display:grid;gap:14px;background:rgba(8,8,8,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:18px;padding:clamp(24px,4vw,44px)}
+.form h2{margin-bottom:10px}
+.fld{display:grid;gap:8px}.fld label{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.fld input,.fld select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.36);color:var(--ink);font:500 16px/1.2 var(--sans);padding:16px 18px;border-radius:6px;outline:none;transition:border-color .3s}.fld input:focus,.fld select:focus{border-color:var(--acc)}
+.chk{display:flex;gap:14px;font-size:14px;color:var(--ink2);align-items:center;min-height:44px;padding:2px 0;cursor:pointer}.chk input{accent-color:var(--acc);width:22px;height:22px;margin:0;flex:none;cursor:pointer}.chk a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fmsg{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+/* footer */
+footer{padding:clamp(60px,8vh,100px) 0 30px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.fg h4{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:14.5px;color:var(--ink2)}.fg li{min-height:44px;display:flex;align-items:center}.fg li a{color:var(--ink2);text-decoration:none;padding:11px 0;display:inline-block}.fg li a:hover{color:var(--ink)}
+.bigmark{font:400 clamp(90px,19vw,330px)/.78 var(--serif);text-transform:lowercase;letter-spacing:-.02em;color:var(--ink);margin:clamp(50px,8vh,100px) 0 30px;opacity:.95}
+.fine{display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:12px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:24px}
+.fine p{margin:0}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fine{grid-template-columns:1fr}}
+/* review bar, age gate */
+.reviewbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:70;background:var(--acc2);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:10px;align-items:center;font:600 12.5px/1 var(--sans);transition:transform .4s var(--ease)}
+body.review .reviewbar{transform:translate(-50%,0);visibility:visible}.reviewbar button{background:#fff;color:var(--acc2);border:0;border-radius:999px;padding:8px 12px;font:700 12px/1 var(--sans);cursor:pointer}
+.age{border:0;padding:0;background:transparent;max-width:none;width:100%;height:100%;max-height:none;margin:0}
+.age::backdrop{background:rgba(5,5,5,.95)}
+.age .in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90vw);background:var(--sur);border:1px solid var(--line2);padding:40px;border-radius:8px}
+.age h2{font-size:clamp(44px,6vw,80px);margin:10px 0 16px}.age p{color:var(--ink2);margin:0 0 24px}.age .row{display:flex;gap:10px;flex-wrap:wrap}.age .no{display:none;color:var(--acc2);margin:16px 0 0}
+/* variedad */
+.vhero{min-height:0;padding-top:150px;padding-bottom:60px;justify-content:flex-start;background:var(--bg)}
+.vhero::before{display:none}.vhero .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;position:relative;z-index:2}
+.vhero h1{color:var(--c,var(--acc));font-size:clamp(60px,9vw,150px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{font:600 12px/1 var(--sans);letter-spacing:.06em;padding:10px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--mute)}.chip b{color:var(--ink);font-weight:600;margin-left:4px}
+.vshot{aspect-ratio:5/4;overflow:hidden;border:1px solid var(--line)}.vshot img{width:100%;height:100%;object-fit:cover}
+.band{padding:clamp(60px,9vh,120px) 0}.fhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(30px,5vh,60px)}.fhead h2{font-size:clamp(40px,6vw,96px)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}.lab h3{font-size:14px;font-family:var(--sans);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.lab ul{list-style:none;margin:0;padding:0}.lab li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}.lab li small{font:600 11px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.warnbox{margin-top:20px;padding:16px 18px;border-left:3px solid var(--acc2);background:var(--sur);font:700 12.5px/1.5 var(--sans);color:var(--ink2)}
+.srcs{margin-top:30px;font-size:13px;color:var(--mute)}.srcs a{text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.others a{border:1px solid var(--line);padding:22px;transition:border-color .3s}.others a:hover{border-color:var(--c)}.others b{display:block;font:400 32px/1 var(--serif);text-transform:lowercase}.others small{display:block;color:var(--mute);margin-top:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+@media(max-width:860px){.vhero .g,.fhead,.lab{grid-template-columns:1fr}.lab li{grid-template-columns:110px 1fr}.others{grid-template-columns:1fr}}
+@media(max-width:480px){.age18{font-size:9px;padding:7px 10px;letter-spacing:.14em}h2{font-size:clamp(36px,10.5vw,46px)}.chh .num{font-size:48px}.hero h1{font-size:clamp(44px,12.5vw,60px)}}
+/* ticker */
+.tick{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:14px 0}
+.tick .tr{display:inline-flex;gap:60px;animation:tk 60s linear infinite}.tick .tr span{display:inline-flex;gap:60px;align-items:center}.tick .tr span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.tick b{color:var(--acc);font-weight:700}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* foco visible (teclado) */
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.btn:focus-visible,.logo:focus-visible{outline-offset:4px;border-radius:999px}
+.fld input:focus-visible,.fld select:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(199,240,60,.35)}
+.skip:focus{padding:14px 18px;border-radius:6px;font-weight:600}
+@media(pointer:coarse){.seg button{min-height:44px;padding:12px 14px}}
+/* respaldo: si el JS no llega a revelar, a los 3,5 s se ve todo */
+html.safe .rv,html.safe .split .w span,html.safe .split .ln>span,html.safe .img img,html.safe #manifest .w,html.safe .hero h1 .l span{opacity:1!important;transform:none!important}
+html.safe .pre{display:none!important}
+/* el objeto: argumento */
+.det .why{margin-bottom:clamp(44px,7vh,90px);padding-bottom:clamp(36px,5vh,60px);border-bottom:1px solid var(--line)}
+.det .why .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:18px}
+.det .why .cols>div{display:grid;gap:18px;align-content:start}
+/* páginas de texto (legal) */
+.doc{max-width:74ch;padding:clamp(130px,18vh,200px) 0 clamp(60px,8vh,100px)}
+.doc h1{font-size:clamp(44px,7vw,96px);margin-bottom:10px}.doc .lede{margin-bottom:40px}
+.doc h2{font-size:clamp(32px,4.6vw,56px);margin:64px 0 18px;scroll-margin-top:100px}
+.doc h3{font:600 14px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:30px 0 8px}
+.doc p,.doc li{color:var(--ink2);font-size:16.5px;line-height:1.6}.doc ul{padding-left:20px;margin:8px 0}.doc li{margin:4px 0}
+.doc a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.doc .toc{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.doc .toc a{text-decoration:none}
+@media(max-width:860px){.mani::before{background:linear-gradient(180deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.9) 58%,rgba(8,8,8,.45) 100%)}.det .why .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv,.split .w span,.split .ln>span,.img img,#manifest .w,.hero h1 .l span{opacity:1!important;transform:none!important;transition:none!important}.pre{display:none}.grain{animation:none}.tick .tr{animation:none}.hero h1 .l span{transform:none}.mani .st .w{opacity:1}*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* app */
+.vapp{--bg:#0A0A0A;--card:#141414;--line:#232323;--ink:#F2F1EC;--mute:#8F8D86;--acc:#C7F03C;--warn:#FF4A1F;--blue:#4D9FFF}
+
+.v-scr{width:390px;height:844px;background:var(--bg);border-radius:0;overflow:hidden;position:relative;flex:none;padding:0 20px;font-size:14px}
+.v-sb{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:16px 6px 0}
+.v-sb i{display:inline-block;width:34px;height:12px;border:1.5px solid #999;border-radius:3px;position:relative;vertical-align:middle;margin-left:6px}.v-sb i::after{content:"";position:absolute;inset:2px;right:7px;background:var(--acc);border-radius:1px}
+.v-hd{display:flex;justify-content:space-between;align-items:flex-end;margin:28px 0 18px}
+.v-hd .v-h1{font-size:28px;font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.05}.v-hd small{display:block;color:var(--mute);font-size:13px;margin-top:6px;font-weight:500}
+.v-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a2a2a,#111);border:1px solid var(--line)}
+.v-ai{background:linear-gradient(160deg,#1A1F0E,#121212);border:1px solid #2C3A12;border-radius:18px;padding:16px;margin-bottom:14px}
+.v-ai .v-k{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:8px}
+.v-ai .v-k b{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.v-ai p{margin:0;font-size:15px;line-height:1.4}
+.v-ai .v-act{display:flex;gap:8px;margin-top:12px}.v-ai .v-act span{font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid #3A4A16;color:#D8F08C}
+.v-ai .v-act span.v-p{background:var(--acc);color:#0A0A0A;border-color:var(--acc)}
+.v-mods{display:grid;gap:10px}
+.v-m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.v-ring{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--acc) var(--p),#242424 0);display:grid;place-items:center;position:relative}
+.v-ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.v-ring span{position:relative;z-index:1;font-size:10px;font-weight:700}
+.v-m b{display:block;font-size:15px;font-weight:600}.v-m small{color:var(--mute);font-size:12px}
+.v-m .v-d{text-align:right;font-size:12px;color:var(--mute);line-height:1.5}.v-m .v-d strong{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.v-chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#1E1E1E;color:#C9C7C0;margin-top:5px}
+.v-chip.v-g{background:#1E2A0E;color:var(--acc)}.v-chip.v-o{background:#2A140C;color:#FF7A55}.v-chip.v-b{background:#0E1C2A;color:#7FBBFF}
+.v-tab{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid var(--line);background:rgba(10,10,10,.92);backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(4,1fr);padding:12px 10px 0}
+.v-tab div{text-align:center;font-size:10.5px;color:var(--mute);font-weight:600}.v-tab div.v-on{color:var(--acc)}
+.v-tab div::before{content:"";display:block;width:22px;height:22px;margin:0 auto 5px;border-radius:6px;background:currentColor;opacity:.9;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.v-tab .v-t1{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11l9-8 9 8v10h-6v-6H9v6H3z' fill='%23000'/%3E%3C/svg%3E")}
+.v-tab .v-t2{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='8' height='8' rx='2' fill='%23000'/%3E%3Crect x='13' y='3' width='8' height='8' rx='2' fill='%23000'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2' fill='%23000'/%3E%3Crect x='13' y='13' width='8' height='8' rx='2' fill='%23000'/%3E%3C/svg%3E")}
+.v-tab .v-t3{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v4l-2 4h16l-2-4V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z' fill='%23000'/%3E%3C/svg%3E")}
+.v-tab .v-t4{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23000'/%3E%3C/svg%3E")}
+/* detail */
+.v-big{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin:8px 0 18px}
+.v-bigring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--acc) 67%,#1E1E1E 0);display:grid;place-items:center;position:relative}
+.v-bigring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg)}
+.v-bigring div{position:relative;z-index:1;text-align:center}.v-bigring div b{font-size:34px;font-weight:600;letter-spacing:-.03em;display:block;line-height:1}.v-bigring div small{color:var(--mute);font-size:11px;font-weight:600}
+.v-ph{display:grid;gap:9px}.v-ph div{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.v-ph div i{width:14px;height:14px;border-radius:50%;border:2px solid #2A2A2A;display:block}.v-ph div.v-ok i{background:var(--acc);border-color:var(--acc)}.v-ph div.v-now{color:var(--ink);font-weight:600}.v-ph div.v-now i{border-color:var(--acc);box-shadow:0 0 0 3px rgba(199,240,60,.2)}
+.v-sens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.v-s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.v-s small{display:block;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}.v-s b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:4px}.v-s b sup{font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
+.v-s em{font-style:normal;font-size:11px;color:var(--acc);font-weight:600}
+.v-chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.v-chart .v-t{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:8px}.v-chart .v-t b{color:var(--ink)}
+.v-next{display:flex;justify-content:space-between;align-items:center;background:#111;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px}.v-next b{display:block;font-size:14px}.v-next small{color:var(--mute)}.v-next span{font-size:12px;font-weight:700;color:var(--acc)}
+/* alerts */
+.v-al{display:grid;gap:10px}
+.v-a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:start}
+.v-a i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:#3A3A3A}.v-a.v-g i{background:var(--acc);box-shadow:0 0 10px var(--acc)}.v-a.v-o i{background:var(--warn);box-shadow:0 0 10px var(--warn)}.v-a.v-b i{background:var(--blue)}
+.v-a b{display:block;font-size:15px;font-weight:600;line-height:1.25}.v-a p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.4}.v-a time{font-size:11px;color:var(--mute);font-weight:600;white-space:nowrap}
+.v-a .v-cta{margin-top:10px;display:inline-block;font-size:12px;font-weight:700;color:#0A0A0A;background:var(--acc);padding:7px 12px;border-radius:999px}
+.v-seg{display:flex;gap:6px;margin-bottom:14px}.v-seg span{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.v-seg span.v-on{background:var(--ink);color:#0A0A0A;border-color:var(--ink)}
+/* rules */
+.v-rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;display:grid;grid-template-columns:1fr 44px;gap:12px;align-items:center;margin-bottom:10px}
+.v-rule b{display:block;font-size:14.5px;font-weight:600}.v-rule small{color:var(--mute);font-size:12.5px;line-height:1.4;display:block;margin-top:3px}
+.v-tg{width:44px;height:26px;border-radius:999px;background:#2A2A2A;position:relative}.v-tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#777}.v-tg.v-on{background:var(--acc)}.v-tg.v-on::after{left:21px;background:#0A0A0A}
+.v-auto{background:linear-gradient(160deg,#1A1F0E,#0F120A);border:1px solid #2C3A12;border-radius:18px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:1fr 44px;gap:12px;align-items:center}
+.v-auto b{font-size:17px;font-weight:600;display:block}.v-auto small{color:#B7C98A;font-size:12.5px;display:block;margin-top:4px;line-height:1.4}
+.v-h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:12px 0 8px}
+.v-scr-w{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--k,1));transform-origin:top left}
+.phone .v-scr-w{opacity:0;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.phone .v-scr-w.on{opacity:1}
+.v-scr{border-radius:0}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "#org", "name": "VERDRALUX"}, {"@type": "WebPage", "name": "verdralux four · tú eliges la semilla. él hace el resto.", "description": "VERDRALUX Four: cultivo automático en casa. Vidrio conmutable, cuatro módulos, cápsulas de semilla y una app con IA que vigila, actúa y te avisa cuando está lista. Solo adultos.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "VERDRALUX Four", "inLanguage": "es"}, "publisher": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué hace exactamente el sistema inteligente?", "acceptedAnswer": {"@type": "Answer", "text": "Mide luz, temperatura, humedad, agua y fase en cada módulo; compara con los rangos que definiste; actúa (ventilación, luz, riego, válvulas) dentro de esos límites y registra cada decisión con su explicación. Te avisa si algo se sale de rango y cuando la planta está lista."}}, {"@type": "Question", "name": "¿Me dice cuándo cosechar?", "acceptedAnswer": {"@type": "Answer", "text": "Te avisa cuando la planta cierra su ciclo de floración según sus sensores y la variedad de la cápsula. La decisión final es tuya. No publicamos instrucciones de cultivo ni calendarios."}}, {"@type": "Question", "name": "¿Se puede usar con cannabis?", "acceptedAnswer": {"@type": "Answer", "text": "Es un equipo para plantas de interior. Su uso con cannabis solo está previsto donde la legislación lo permita y dentro de sus límites. Cada persona es responsable de conocer y cumplir la normativa local."}}, {"@type": "Question", "name": "¿Qué contiene una cápsula?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguna semilla. La cápsula se vende vacía, con su sustrato, y tú colocas la semilla que hayas conseguido legalmente donde vives. Las cuatro series de variedad son un concepto de etiqueta, no un producto a la venta. Sustrato, cantidad por pedido y disponibilidad por país por confirmar."}}, {"@type": "Question", "name": "¿Funciona si se cae internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las reglas se ejecutan en el equipo. Sin conexión sigue midiendo y actuando; la app se pone al día al volver."}}, {"@type": "Question", "name": "¿Precio, fecha y países?", "acceptedAnswer": {"@type": "Answer", "text": "Todavía no están cerrados. Se anuncian primero a la lista de espera, antes que en público, y hasta entonces no se cobra nada. Si quieres apartarlo ya, puedes hacer una reserva sin pago. Qué incluirá la preventa."}}]}]}</script>
+<style>.pv-home{border-top:1px solid var(--line);padding-top:14px}.pv-home b{color:var(--acc);font-weight:600}.pv-home a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}</style>
+<style>.proc2{position:relative;background:#050505;color:var(--ink)}
+.proc2 .pstage{position:relative}
+.proc2 .pintro{display:grid;place-content:center;text-align:center;min-height:70vh;padding:0 var(--gut)}
+.proc2 .pintro .kick{justify-content:center}
+.proc2 .pintro h2{max-width:none;font-size:clamp(56px,10vw,190px);line-height:.86;margin:0}
+.proc2 .phint{margin:28px 0 0;font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.proc2 .psc{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.proc2 .pimg{position:absolute;inset:0;will-change:transform}
+.proc2 .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proc2 .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.55) 34%,rgba(5,5,5,0) 62%),linear-gradient(0deg,rgba(5,5,5,.75) 0%,rgba(5,5,5,0) 38%)}
+.proc2 .ptx{position:absolute;left:var(--gut);bottom:clamp(40px,9vh,110px);max-width:min(620px,calc(100% - 2*var(--gut)));z-index:3}
+.proc2 .pk{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.proc2 .pk b{color:var(--acc);font-weight:700}
+.proc2 .pk::after{content:"";width:48px;height:1px;background:var(--line2)}
+.proc2 h3{font:400 clamp(46px,6.4vw,112px)/.88 var(--serif);text-transform:uppercase;letter-spacing:.005em;margin:0 0 22px}
+.proc2 h3 em{font-style:normal;color:var(--acc)}
+.proc2 .ptx p.b{font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:var(--ink2);margin:0;max-width:46ch}
+.proc2 .ptx .btn{margin-top:26px;text-decoration:none}
+.proc2 .phud{position:absolute;inset:0;z-index:2;pointer-events:none}
+.proc2 .phud .card{pointer-events:auto}
+/* marcadores sobre la foto */
+.proc2 .mk{position:absolute;width:0;height:0}
+.proc2 .ringp{position:absolute;left:-90px;top:-34px;width:180px;height:68px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 40px rgba(199,240,60,.55);animation:p2ring 2.2s ease-out infinite}
+.proc2 .ringp.d2{animation-delay:1.1s}
+@keyframes p2ring{0%{transform:scale(.7);opacity:0}25%{opacity:1}100%{transform:scale(1.9);opacity:0}}
+.proc2 .rip{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(77,159,255,.9);animation:p2ring 2.4s ease-out infinite}
+.proc2 .rip.d2{animation-delay:.8s}.proc2 .rip.d3{animation-delay:1.6s}
+/* tarjetas HUD */
+.proc2 .card{position:absolute;right:clamp(20px,6vw,120px);background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;color:var(--ink);font:500 14px/1.3 var(--sans)}
+.proc2 .card .hd{display:flex;align-items:center;gap:10px;font:700 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.proc2 .card .hd i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(199,240,60,.18);animation:p2blink 1.6s infinite}
+@keyframes p2blink{50%{opacity:.35}}
+.proc2 .chipc{top:18vh;display:flex;align-items:center;gap:12px;border-color:var(--acc)}
+.proc2 .chipc .ok{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#0a0a0a;display:grid;place-items:center;font-weight:700}
+.proc2 .chipc small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.proc2 .mon{top:14vh;width:min(380px,calc(100vw - 40px))}
+.proc2 .row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.proc2 .row span{color:var(--ink2)}
+.proc2 .row svg{width:100%;height:26px;display:block}
+.proc2 .row svg path{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.proc2 .row.w svg path{stroke:var(--blue)}
+.proc2 .row em{font-style:normal;font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#0a0a0a;background:var(--acc);border-radius:99px;padding:5px 8px}
+.proc2 .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(199,240,60,.9),transparent);box-shadow:0 0 24px rgba(199,240,60,.6);top:0;animation:p2scan 3.2s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes p2scan{from{top:12%}to{top:88%}}
+.proc2 .logc{top:16vh;width:min(340px,calc(100vw - 40px))}
+.proc2 .lg{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.proc2 .lg i{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.proc2 .lg.ok i{background:var(--acc)}
+.proc2 .lg small{margin-left:auto;color:var(--mute);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.proc2 .phs{top:16vh;width:min(420px,calc(100vw - 40px))}
+.proc2 .trk{position:relative;height:4px;border-radius:9px;background:rgba(255,255,255,.12);margin:6px 0 14px;overflow:hidden}
+.proc2 .trk b{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc);border-radius:9px}
+.proc2 .phl{display:flex;justify-content:space-between;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.proc2 .phl span.on{color:var(--acc)}
+.proc2 .img2{opacity:0}
+.proc2 .notif{top:14vh;width:min(360px,calc(100vw - 40px));border-color:var(--acc)}
+.proc2 .notif b{display:block;font-size:19px;margin:2px 0 12px}
+.proc2 .notif .gob{display:inline-block;background:var(--acc);color:#0a0a0a;border-radius:99px;padding:8px 14px;font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.proc2 .it{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.proc2.live .it:not(.in){opacity:0;transform:translateY(14px)}
+/* riel */
+.proc2 .prail{display:none}
+.proc2 .pnote{margin:0;padding:18px var(--gut) 40px;color:var(--mute);font-size:13px}
+/* modo animado (JS) */
+.proc2.live{height:calc(var(--ph,6.7) * 100vh)}
+.proc2.live .pstage{position:sticky;top:0;height:100vh;overflow:hidden}
+.proc2.live .pintro{position:absolute;inset:0;z-index:1;min-height:0}
+.proc2.live .psc{position:absolute;inset:0;height:auto;min-height:0;visibility:hidden}
+.proc2.live .ptx{will-change:transform,opacity}
+.proc2.live .prail{display:flex;position:absolute;right:clamp(14px,2vw,32px);top:50%;transform:translateY(-50%);z-index:9;flex-direction:column;gap:14px}
+.proc2 .prail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:flex-end;font:700 10px/1 var(--sans);letter-spacing:.16em;color:var(--mute)}
+.proc2 .prail button i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line2);transition:background .3s,transform .3s,border-color .3s}
+.proc2 .prail button.on{color:var(--ink)}.proc2 .prail button.on i{background:var(--acc);border-color:var(--acc);transform:scale(1.3)}
+.proc2 .prail button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.proc2.live .pnote{position:absolute;left:var(--gut);bottom:14px;padding:0;z-index:9;font-size:11.5px}
+.proc2.live .pbar{position:absolute;left:0;top:0;height:2px;background:var(--acc);z-index:9;width:0}
+.proc2 .pbar{display:none}.proc2.live .pbar{display:block}
+@media(max-width:860px){
+ .proc2 .pimg::after{background:linear-gradient(0deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,.7) 42%,rgba(5,5,5,0) 70%)}
+ .proc2 .ptx{bottom:46px}
+ .proc2 h3{font-size:clamp(40px,12vw,64px)}
+ .proc2 .ptx p.b{font-size:15px}
+ .proc2 .card{right:16px;left:16px;width:auto;top:84px!important;padding:12px 14px;font-size:13px}
+ .proc2 .row{grid-template-columns:84px 1fr auto;padding:5px 0}
+ .proc2 .row svg{height:18px}
+ .proc2 .lg{padding:7px 0}
+ .proc2.live .prail{top:auto;bottom:auto;right:14px;top:50%}
+ .proc2 .prail button span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.proc2 .ringp,.proc2 .rip,.proc2 .card .hd i{animation:none}.proc2 .scan{display:none}}
+.proc2 .card.lft{right:auto;left:var(--gut)}
+.proc2 .ringp{width:calc(600px*var(--k,1));height:calc(190px*var(--k,1));left:calc(-300px*var(--k,1));top:calc(-95px*var(--k,1))}
+.proc2 .sbox{position:absolute;left:0;top:0;width:calc(595px*var(--k,1));height:calc(756px*var(--k,1));overflow:hidden}
+.proc2 .sbox::before,.proc2 .sbox::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--acc)}
+.proc2 .sbox::before{left:0;top:0;border-right:0;border-bottom:0}.proc2 .sbox::after{right:0;bottom:0;border-left:0;border-top:0}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="pre" id="pre" aria-hidden="true"><div class="n" id="pren">00</div><div class="w">verdralux four<b>cultivo automático en casa</b></div></div>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Principal">
+ <div class="wrap in">
+  <a class="logo" href="#top" aria-label="VERDRALUX, inicio"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="9" height="9" rx="1.5" fill="currentColor"/><rect x="11" width="9" height="9" rx="1.5" fill="currentColor"/><rect y="11" width="9" height="9" rx="1.5" fill="currentColor"/><rect x="11" y="11" width="9" height="9" rx="1.5" fill="currentColor"/></svg>VERDRALUX</a>
+  <div class="links" id="links"><a href="#casa">la casa</a><a href="#auto">automático</a><a href="#app">la app</a><a href="#objeto">el objeto</a><a href="#capsulas">cápsulas</a><a href="#ficha">ficha</a><a class="lang" href="en.html" hreflang="en" lang="en" title="English version">en</a></div>
+  <div class="r"><a class="btn acc" href="#lista">lista de espera</a><button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i></i></button></div>
+ </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+ <div class="bg"><picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img id="heroimg" src="img/hero-dark.webp" srcset="img/hero-dark-1200.webp 1200w, img/hero-dark.webp 1920w" sizes="100vw" width="1920" height="1080" alt="VERDRALUX Four en acabado grafito sobre fondo negro: vitrina de vidrio con cuatro plantas en floración iluminadas desde arriba." fetchpriority="high"></picture><video id="herovid" data-off="1" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="img/hero.webm" type="video/webm"><source src="img/hero.mp4" type="video/mp4"></video></div>
+ <div class="wrap">
+  <div class="top"><p class="kick" style="margin:0">verdralux four · cultivo automático en casa</p><span class="age18">solo adultos 21+</span></div>
+  <h1><span class="l"><span>tú eliges</span></span><span class="l l2"><span>la semilla.</span></span><span class="l"><span><em>él hace el resto.</em></span></span></h1>
+  <div class="sub">
+   <p class="lede rv">Un cultivador de vidrio para la sala que vigila cada planta, decide dentro de tus reglas y te avisa cuando está lista. Sin armarios, sin hojas de cálculo, sin adivinar.</p>
+   <div class="ctas rv"><a class="btn acc" href="#lista">unirme a la lista de espera <span class="ar">→</span></a><a class="btn" href="#auto">cómo funciona</a></div>
+  </div>
+  <div class="facts rv"><div><b>4</b>módulos independientes</div><div><b>24/7</b>sensores y decisiones</div><div><b>3</b>estados de vidrio</div><div><b>1</b>aviso: cuando está lista</div></div>
+ </div>
+ <span class="scroll">desliza</span>
+</header>
+
+<div class="tick" aria-hidden="true"><div class="tr"><span>M1 · blue dream · <b>lista para cosechar</b></span><span>M2 · 25,1 °C · 58 % HR · <b>en rango</b></span><span>M3 · floración · día 14</span><span>puerta abierta → luz al 20 %</span><span>depósito al 15 % · <b>aviso enviado</b></span><span>M4 · germinó en 4 días</span><span>M1 · blue dream · <b>lista para cosechar</b></span><span>M2 · 25,1 °C · 58 % HR · <b>en rango</b></span><span>M3 · floración · día 14</span><span>puerta abierta → luz al 20 %</span><span>depósito al 15 % · <b>aviso enviado</b></span><span>M4 · germinó en 4 días</span></div></div>
+
+<section class="mani" aria-label="Manifiesto">
+ <div class="bg"><img src="img/ph-cola.webp" srcset="img/ph-cola-1000.webp 1000w, img/ph-cola.webp 1536w" sizes="100vw" width="1536" height="1024" alt="Macro de una flor de cannabis madura: tricomas cristalinos y pistilos naranjas sobre fondo negro." loading="lazy"></div>
+ <div class="wrap">
+  <p class="kick">manifiesto</p>
+  <p class="st" id="manifest">Cultivar nunca fue el problema. Vigilar, sí. Medir cada mañana, dudar cada noche, esconderlo todo en un armario. VERDRALUX Four pone la planta a la vista y la técnica fuera de ella.</p>
+  <div class="foot rv"><p class="small">Fotografía macro generada con IA. Cada ciclo es distinto: el sistema mide y actúa; no promete resultados.</p><p class="small">Sin instrucciones de cultivo en esta página. Solo lo que el equipo hace por ti y cómo te lo cuenta.</p></div>
+ </div>
+</section>
+
+<section class="ch house" id="casa" aria-labelledby="t-casa">
+ <div class="wrap">
+  <div class="chh"><div class="num">01</div><div class="t"><p class="kick">la casa</p><h2 id="t-casa" class="split">hecho para la sala, <em>no para el sótano.</em></h2></div></div>
+  <div class="g">
+   <figure class="a img rv"><img src="img/ph-loft.webp" srcset="img/ph-loft-1000.webp 1000w, img/ph-loft.webp 1536w" sizes="(max-width:860px) 100vw, 66vw" width="1536" height="1024" loading="lazy" alt="Loft oscuro de noche con el VERDRALUX Four iluminado, vidrio transparente y dos plantas de cannabis dentro, junto a una pared de nogal."><figcaption class="cap"><b>Loft, 23:40</b><span>vidrio transparente · luz interior al 35 %</span></figcaption></figure>
+   <figure class="b img rv"><img src="img/ph-persona.webp" srcset="img/ph-persona-1000.webp 1000w, img/ph-persona.webp 1024w" sizes="(max-width:860px) 100vw, 33vw" width="1024" height="1536" loading="lazy" alt="Una persona de espaldas observa el VERDRALUX Four iluminado, con plantas de cannabis dentro, en una sala a oscuras."><figcaption class="cap"><b>Lo único encendido</b><span>a la vista</span></figcaption></figure>
+   <figure class="c img rv"><img src="img/ph-perfil.webp" srcset="img/ph-perfil-1000.webp 1000w, img/ph-perfil.webp 1024w" sizes="(max-width:860px) 100vw, 33vw" width="1024" height="1280" loading="lazy" alt="Dedo sobre el canto de un perfil de aluminio anodizado negro con vidrio esmerilado y junta."><figcaption class="cap"><b>Aluminio 25 × 25</b><span>anodizado · canto matado</span></figcaption></figure>
+   <figure class="d img rv"><img src="img/ph-cocina.webp" srcset="img/ph-cocina-1000.webp 1000w, img/ph-cocina.webp 1536w" sizes="(max-width:860px) 100vw, 58vw" width="1536" height="1024" loading="lazy" alt="Cocina luminosa de mañana con el VERDRALUX Four en la esquina, plantas de cannabis a la vista y una taza de café en la encimera."><figcaption class="cap"><b>Cocina, 7:15</b><span>vidrio transparente · modo silencio hasta las 7</span></figcaption></figure>
+   <div class="q"><p class="lede big rv">Proporciones de mueble, aluminio anodizado y una luz interior que no deslumbra. Convive con tu casa en lugar de esconderse de ella.</p><p class="lede rv">Tres acabados, tres estados de vidrio y un zócalo con pantalla que solo se enciende cuando lo miras. Todo lo técnico vive en la corona y el zócalo, fuera de la vista.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="proc2" id="proceso" aria-label="El proceso, de la semilla a la cosecha">
+ <div class="pstage"><span class="pbar"></span>
+  <div class="pintro"><p class="kick">el proceso</p><h2>de la semilla <em>a la cosecha.</em></h2><p class="phint">desliza para verlo ↓</p></div>
+  <article class="psc"><div class="pimg"><img class="" src="img/ph-socket.webp" srcset="img/ph-socket-1000.webp 1000w, img/ph-socket.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Dos dedos colocan una cápsula de aluminio en su alojamiento con anillo de luz lima."><div class="mk" data-fx=".5" data-fy=".62"><span class="ringp"></span><span class="ringp d2"></span></div></div><div class="phud"><div class="card chipc it" data-at=".35"><span class="ok">✓</span><span>cápsula leída<small>módulo 1 · registro abierto</small></span></div></div><div class="ptx"><p class="pk"><b>01</b> / 05 · la cápsula</p><h3>Tu semilla, <em>en su cápsula.</em></h3><p class="b">Pones tu semilla en una cápsula vacía y la colocas en su módulo. El anillo se enciende: el sistema la reconoce y abre su registro. La semilla la consigues tú, por vía legal; no vendemos semillas.</p></div></article><article class="psc"><div class="pimg"><img class="" src="img/hero-dark.webp" srcset="img/hero-dark-1200.webp 1200w, img/hero-dark.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="El VERDRALUX Four con plantas de cannabis, iluminado sobre fondo oscuro."><div class="mk" data-fx=".52" data-fy=".16"><div class="sbox"><span class="scan"></span></div></div></div><div class="phud"><div class="card mon lft it" data-at="0"><p class="hd"><i></i>monitor · módulo 1</p><div class="row it" data-at="0.10"><span>luz</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path/></svg><em>en rango</em></div><div class="row it" data-at="0.20"><span>temperatura</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path/></svg><em>en rango</em></div><div class="row it" data-at="0.30"><span>humedad</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path/></svg><em>en rango</em></div><div class="row w it" data-at="0.40"><span>depósito</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path/></svg><em>en rango</em></div><div class="row it" data-at="0.50"><span>fugas</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path/></svg><em>ninguna</em></div></div></div><div class="ptx"><p class="pk"><b>02</b> / 05 · mide</p><h3>El sistema <em>lo mide todo.</em></h3><p class="b">Luz, temperatura, humedad, nivel del depósito y fugas, en cada módulo y de forma continua.</p></div></article><article class="psc"><div class="pimg"><img class="" src="img/ph-gota.webp" srcset="img/ph-gota-1000.webp 1000w, img/ph-gota.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Gota de agua sobre una hoja de cannabis."><div class="mk" data-fx=".575" data-fy=".565"><span class="rip"></span><span class="rip d2"></span><span class="rip d3"></span></div></div><div class="phud"><div class="card logc it" data-at="0"><p class="hd"><i></i>registro · ahora</p><div class="lg it" data-at="0.12"><i></i>luz ajustada</div><div class="lg it" data-at="0.32"><i></i>aire: un nivel más</div><div class="lg it" data-at="0.52"><i></i>riego · módulo 1</div><div class="lg it ok" data-at="0.72"><i></i>sin fugas · todo en orden</div></div></div><div class="ptx"><p class="pk"><b>03</b> / 05 · actúa</p><h3>Y actúa <em>por ti.</em></h3><p class="b">Ajusta la luz, el riego y el aire dentro de los límites que tú defines. Cada acción queda registrada y explicada en la app.</p></div></article><article class="psc"><div class="pimg"><img class="" src="img/ph-planta.webp" srcset="img/ph-planta-1000.webp 1000w, img/ph-planta.webp 1024w" sizes="100vw" width="1024" height="1280" loading="lazy" alt="Planta joven de cannabis en su módulo."><img class="img2" src="img/ph-cola.webp" srcset="img/ph-cola-1000.webp 1000w, img/ph-cola.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Flor madura de cannabis en primer plano."></div><div class="phud"><div class="card phs it" data-at="0"><p class="hd"><i></i>fase del ciclo</p><div class="trk"><b></b></div><div class="phl"><span>germinación</span><span>vegetativo</span><span>floración</span></div></div></div><div class="ptx"><p class="pk"><b>04</b> / 05 · crece</p><h3>Crece <em>a la vista.</em></h3><p class="b">De la germinación a la floración, lo sigues desde la app o a través del vidrio.</p></div></article><article class="psc"><div class="pimg"><img class="" src="img/ph-movil-app.webp" srcset="img/ph-movil-app-1000.webp 1000w, img/ph-movil-app.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Mano con el móvil mostrando avisos de la app junto al mueble."></div><div class="phud"><div class="card notif lft it" data-at=".25"><p class="hd"><i></i>módulo 1</p><b>Listo para cosechar</b><span class="gob">ver detalle</span></div></div><div class="ptx"><p class="pk"><b>05</b> / 05 · cosecha</p><h3>Te avisa <em>cuando está lista.</em></h3><p class="b">Cuando la planta llega al final de su ciclo, recibes un aviso. La cosecha la haces tú.</p><a class="btn acc" href="preventa.html#reservar">reservar sin pago <span class="ar">→</span></a></div></article>
+  <nav class="prail" aria-label="El proceso, de la semilla a la cosecha"><button type="button" aria-label="1. cápsula"><span>cápsula</span><i></i></button><button type="button" aria-label="2. mide"><span>mide</span><i></i></button><button type="button" aria-label="3. actúa"><span>actúa</span><i></i></button><button type="button" aria-label="4. crece"><span>crece</span><i></i></button><button type="button" aria-label="5. cosecha"><span>cosecha</span><i></i></button></nav>
+  <p class="pnote">Animación ilustrativa con imágenes generadas. No es una guía de cultivo: cada ciclo es distinto.</p>
+ </div>
+</section>
+
+<section class="ch auto" id="auto" aria-labelledby="t-auto">
+ <div class="wrap">
+  <div class="chh"><div class="num">02</div><div class="t"><p class="kick">cultivo automático</p><h2 id="t-auto" class="split">siembras una vez. <em>él vigila cada hora.</em></h2><p class="lede">Sensores en cada módulo, un sistema inteligente que decide dentro de tus límites y una app que te avisa solo cuando importa.</p></div></div>
+  <div class="lay">
+   <div class="sticky"><div class="phone vapp" id="phone"><div class="notch"></div><div class="v-scr-w"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Buenos días.</div><small>4 módulos activos · todo en orden</small></div><div class="v-av"></div></div>
+ <div class="v-ai"><div class="v-k"><b></b>asistente</div><p>Anoche subí la ventilación del módulo 2 por humedad alta. El módulo 3 entra en floración esta semana. No necesitas hacer nada.</p><div class="v-act"><span class="v-p">Ver detalle</span><span>¿Por qué?</span></div></div>
+ <div class="v-mods">
+  <div class="v-m"><div class="v-ring" style="--p:96%"><span>96%</span></div><div><b>Módulo 1 · blue dream</b><small>día 68 · lista para cosechar</small><br><span class="v-chip v-g">lista</span></div><div class="v-d"><strong>23,9°</strong>52 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:61%"><span>61%</span></div><div><b>Módulo 2 · sour diesel</b><small>día 42 · floración</small><br><span class="v-chip">floración</span></div><div class="v-d"><strong>25,1°</strong>58 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:38%"><span>38%</span></div><div><b>Módulo 3 · wedding cake</b><small>día 27 · vegetativo → floración</small><br><span class="v-chip v-b">transición</span></div><div class="v-d"><strong>24,6°</strong>61 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:9%"><span>9%</span></div><div><b>Módulo 4 · gelato</b><small>día 6 · germinación</small><br><span class="v-chip">germinación</span></div><div class="v-d"><strong>25,8°</strong>72 % HR</div></div>
+ </div>
+ <div class="v-tab"><div class="v-on v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><div class="v-scr-w"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Módulo 2</div><small>sour diesel · serie 02 · limón</small></div><span class="v-chip" style="margin:0">floración</span></div>
+ <div class="v-big"><div class="v-bigring"><div><b>42</b><small>DÍA DE ~63</small></div></div>
+  <div class="v-ph"><div class="v-ok"><i></i>Germinación · 6 días</div><div class="v-ok"><i></i>Vegetativo · 22 días</div><div class="v-now"><i></i>Floración · día 14 de ~35</div><div><i></i>Lista para cosechar · ≈ 21 días</div></div></div>
+ <div class="v-sens"><div class="v-s"><small>Temperatura</small><b>25,1<sup>°C</sup></b><em>en rango</em></div><div class="v-s"><small>Humedad</small><b>58<sup>% HR</sup></b><em>ajustada anoche</em></div><div class="v-s"><small>Luz</small><b>640<sup>PPFD</sup></b><em>12 h · floración</em></div><div class="v-s"><small>Agua</small><b>1,9<sup>L/día</sup></b><em>próximo riego 18:00</em></div></div>
+ <div class="v-chart"><div class="v-t"><span>Temperatura · 7 días</span><b>23,2 – 26,0°</b></div>
+  <svg viewBox="0 0 320 90" width="100%" height="90"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C7F03C" stop-opacity=".35"/><stop offset="1" stop-color="#C7F03C" stop-opacity="0"/></linearGradient></defs><rect x="0" y="22" width="320" height="40" fill="#C7F03C" opacity=".06"/><path d="M0 52 C20 40,40 30,60 38 S100 60,120 50 S160 22,180 34 S220 58,240 48 S280 28,320 36 L320 90 L0 90Z" fill="url(#g)"/><path d="M0 52 C20 40,40 30,60 38 S100 60,120 50 S160 22,180 34 S220 58,240 48 S280 28,320 36" fill="none" stroke="#C7F03C" stroke-width="2"/><circle cx="320" cy="36" r="4" fill="#C7F03C"/></svg></div>
+ <div class="v-next"><div><b>Siguiente acción automática</b><small>Riego 1,9 L · hoy 18:00 · según tu regla</small></div><span>Cambiar</span></div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-on v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><div class="v-scr-w"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Alertas</div><small>3 nuevas · 1 resuelta por el sistema</small></div></div>
+ <div class="v-seg"><span class="v-on">Todas</span><span>Acción</span><span>Resueltas</span></div>
+ <div class="v-al">
+  <div class="v-a v-g"><i></i><div><b>Módulo 1 está lista para cosechar.</b><p>Blue dream completó su ciclo: 68 días, tricomas en punto. El secado empieza cuando tú digas.</p><span class="v-cta">Iniciar secado</span></div><time>ahora</time></div>
+  <div class="v-a v-o"><i></i><div><b>Puerta del módulo 3 abierta 2 min.</b><p>Bajé la luz al 20 % y pausé el riego mientras tanto. Todo volvió a la normalidad al cerrarla.</p></div><time>8:12</time></div>
+  <div class="v-a v-b"><i></i><div><b>Depósito al 15 %.</b><p>Con el consumo actual alcanza hasta el jueves. Te aviso otra vez a las 10 L.</p></div><time>ayer</time></div>
+  <div class="v-a"><i></i><div><b>Humedad alta en el módulo 2 · resuelta.</b><p>Subí la ventilación al 70 % a las 02:14. En 40 min volvió al rango que definiste.</p></div><time>ayer</time></div>
+  <div class="v-a"><i></i><div><b>Módulo 4: germinó.</b><p>La semilla de gelato brotó a los 4 días. Empieza la cuenta de la fase vegetativa.</p></div><time>lun</time></div>
+ </div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-on v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><div class="v-scr-w"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Automático</div><small>el sistema decide dentro de tus límites</small></div></div>
+ <div class="v-auto"><div><b>Cultivo automático</b><small>Luz, riego, aire y fases gestionadas por módulo. Cada decisión queda registrada y explicada.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-h2">Reglas activas</div>
+ <div class="v-rule"><div><b>Avisar cuando esté lista</b><small>Notificación y resumen al cerrar la floración.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-rule"><div><b>Puerta abierta → luz al 20 %</b><small>Y riego en pausa hasta que se cierre.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-rule"><div><b>Fuga o caudal anómalo → cerrar válvula</b><small>Regla fija de seguridad. No se puede desactivar.</small></div><div class="v-tg v-on" style="opacity:.5"></div></div>
+ <div class="v-rule"><div><b>Modo silencio 23:00 – 7:00</b><small>Ventiladores al mínimo compatible con tu rango.</small></div><div class="v-tg"></div></div>
+ <div class="v-h2">Explicaciones</div>
+ <div class="v-rule"><div><b>La IA explica cada ajuste</b><small>Qué midió, qué cambió y por qué. Siempre puedes revertirlo.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-on v-t4">Automático</div></div>
+</div></div></div></div>
+   <div class="steps" id="steps">
+    <div class="step on" data-s="0"><div class="n">01</div><h3>coloca la cápsula.</h3><p>El alojamiento reconoce la variedad y da de alta el módulo en la app. Desde ese momento, el ciclo tiene fecha de inicio y una estimación de cuándo estará lista.</p><div class="ps"><span class="tag">reconocimiento al colocar</span><span class="tag">una variedad por módulo</span></div></div>
+    <div class="step" data-s="1"><div class="n">02</div><h3>mide sin descanso.</h3><p>Luz, temperatura, humedad, agua y fase de cada planta. El sistema compara cada lectura con el rango que definiste y guarda el historial de los siete días.</p><div class="ps"><span class="tag">PPFD · °C · HR · VPD</span><span class="tag">historial por módulo</span></div></div>
+    <div class="step" data-s="3"><div class="n">03</div><h3>actúa dentro de tus reglas.</h3><p>Sube la ventilación si la humedad se dispara. Baja la luz si abres la puerta. Cierra la válvula si detecta una fuga. Y te explica qué hizo y por qué, con la opción de revertirlo.</p><div class="ps"><span class="tag acc">modo automático</span><span class="tag">cada ajuste explicado</span></div></div>
+    <div class="step" data-s="2"><div class="n">04</div><h3>te avisa cuando está lista.</h3><p>Una notificación al cerrar la floración, otra si algo se sale de rango y nada más. Sin ruido: el resto lo resuelve solo y te lo cuenta en un resumen.</p><div class="ps"><span class="tag acc">lista para cosechar</span><span class="tag warn">alertas de seguridad</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch app" id="app" aria-labelledby="t-app">
+ <div class="wrap">
+  <div class="chh"><div class="num">03</div><div class="t"><p class="kick">la app</p><h2 id="t-app" class="split">notificaciones <em>que valen algo.</em></h2></div></div>
+  <div class="grid">
+   <figure class="big img rv"><img src="img/ph-movil-app.webp" srcset="img/ph-movil-app-1000.webp 1000w, img/ph-movil-app.webp 1536w" sizes="(max-width:860px) 100vw, 58vw" width="1536" height="1024" loading="lazy" alt="Mano sosteniendo un móvil con la pantalla de alertas de la app VERDRALUX; al fondo, el VERDRALUX Four iluminado con plantas de cannabis."><figcaption class="cap"><b>Alertas</b><span>iOS y Android · prototipo</span></figcaption></figure>
+   <ul class="feat rv">
+    <li><b>01</b><div><strong>Lista para cosechar</strong><span>El aviso que importa: la planta cerró su ciclo. Con resumen de días, fase y lo que el sistema ajustó por el camino.</span></div></li>
+    <li><b>02</b><div><strong>Alertas con acción</strong><span>Puerta abierta, humedad fuera de rango, depósito bajo o fuga. Cada alerta dice qué pasó y qué hizo el sistema.</span></div></li>
+    <li><b>03</b><div><strong>Asistente que explica</strong><span>Un resumen diario en lenguaje claro. Pregunta "¿por qué?" y verás la lectura, la regla y el ajuste.</span></div></li>
+    <li><b>04</b><div><strong>Reglas tuyas, límites fijos</strong><span>Tú defines rangos, horarios y modo silencio. Las reglas de seguridad no se pueden apagar.</span></div></li>
+    <li><b>05</b><div><strong>Funciona sin internet</strong><span>Las decisiones se toman en el equipo. La nube solo sincroniza la app y guarda el historial.</span></div></li>
+   </ul>
+   <div class="shots rv">
+    <figure class="shot4 vapp"><div class="v-scr-w" aria-hidden="true"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Buenos días.</div><small>4 módulos activos · todo en orden</small></div><div class="v-av"></div></div>
+ <div class="v-ai"><div class="v-k"><b></b>asistente</div><p>Anoche subí la ventilación del módulo 2 por humedad alta. El módulo 3 entra en floración esta semana. No necesitas hacer nada.</p><div class="v-act"><span class="v-p">Ver detalle</span><span>¿Por qué?</span></div></div>
+ <div class="v-mods">
+  <div class="v-m"><div class="v-ring" style="--p:96%"><span>96%</span></div><div><b>Módulo 1 · blue dream</b><small>día 68 · lista para cosechar</small><br><span class="v-chip v-g">lista</span></div><div class="v-d"><strong>23,9°</strong>52 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:61%"><span>61%</span></div><div><b>Módulo 2 · sour diesel</b><small>día 42 · floración</small><br><span class="v-chip">floración</span></div><div class="v-d"><strong>25,1°</strong>58 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:38%"><span>38%</span></div><div><b>Módulo 3 · wedding cake</b><small>día 27 · vegetativo → floración</small><br><span class="v-chip v-b">transición</span></div><div class="v-d"><strong>24,6°</strong>61 % HR</div></div>
+  <div class="v-m"><div class="v-ring" style="--p:9%"><span>9%</span></div><div><b>Módulo 4 · gelato</b><small>día 6 · germinación</small><br><span class="v-chip">germinación</span></div><div class="v-d"><strong>25,8°</strong>72 % HR</div></div>
+ </div>
+ <div class="v-tab"><div class="v-on v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><figcaption>inicio</figcaption></figure>
+    <figure class="shot4 vapp"><div class="v-scr-w" aria-hidden="true"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Módulo 2</div><small>sour diesel · serie 02 · limón</small></div><span class="v-chip" style="margin:0">floración</span></div>
+ <div class="v-big"><div class="v-bigring"><div><b>42</b><small>DÍA DE ~63</small></div></div>
+  <div class="v-ph"><div class="v-ok"><i></i>Germinación · 6 días</div><div class="v-ok"><i></i>Vegetativo · 22 días</div><div class="v-now"><i></i>Floración · día 14 de ~35</div><div><i></i>Lista para cosechar · ≈ 21 días</div></div></div>
+ <div class="v-sens"><div class="v-s"><small>Temperatura</small><b>25,1<sup>°C</sup></b><em>en rango</em></div><div class="v-s"><small>Humedad</small><b>58<sup>% HR</sup></b><em>ajustada anoche</em></div><div class="v-s"><small>Luz</small><b>640<sup>PPFD</sup></b><em>12 h · floración</em></div><div class="v-s"><small>Agua</small><b>1,9<sup>L/día</sup></b><em>próximo riego 18:00</em></div></div>
+ <div class="v-chart"><div class="v-t"><span>Temperatura · 7 días</span><b>23,2 – 26,0°</b></div>
+  <svg viewBox="0 0 320 90" width="100%" height="90"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C7F03C" stop-opacity=".35"/><stop offset="1" stop-color="#C7F03C" stop-opacity="0"/></linearGradient></defs><rect x="0" y="22" width="320" height="40" fill="#C7F03C" opacity=".06"/><path d="M0 52 C20 40,40 30,60 38 S100 60,120 50 S160 22,180 34 S220 58,240 48 S280 28,320 36 L320 90 L0 90Z" fill="url(#g)"/><path d="M0 52 C20 40,40 30,60 38 S100 60,120 50 S160 22,180 34 S220 58,240 48 S280 28,320 36" fill="none" stroke="#C7F03C" stroke-width="2"/><circle cx="320" cy="36" r="4" fill="#C7F03C"/></svg></div>
+ <div class="v-next"><div><b>Siguiente acción automática</b><small>Riego 1,9 L · hoy 18:00 · según tu regla</small></div><span>Cambiar</span></div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-on v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><figcaption>módulo</figcaption></figure>
+    <figure class="shot4 vapp"><div class="v-scr-w" aria-hidden="true"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Alertas</div><small>3 nuevas · 1 resuelta por el sistema</small></div></div>
+ <div class="v-seg"><span class="v-on">Todas</span><span>Acción</span><span>Resueltas</span></div>
+ <div class="v-al">
+  <div class="v-a v-g"><i></i><div><b>Módulo 1 está lista para cosechar.</b><p>Blue dream completó su ciclo: 68 días, tricomas en punto. El secado empieza cuando tú digas.</p><span class="v-cta">Iniciar secado</span></div><time>ahora</time></div>
+  <div class="v-a v-o"><i></i><div><b>Puerta del módulo 3 abierta 2 min.</b><p>Bajé la luz al 20 % y pausé el riego mientras tanto. Todo volvió a la normalidad al cerrarla.</p></div><time>8:12</time></div>
+  <div class="v-a v-b"><i></i><div><b>Depósito al 15 %.</b><p>Con el consumo actual alcanza hasta el jueves. Te aviso otra vez a las 10 L.</p></div><time>ayer</time></div>
+  <div class="v-a"><i></i><div><b>Humedad alta en el módulo 2 · resuelta.</b><p>Subí la ventilación al 70 % a las 02:14. En 40 min volvió al rango que definiste.</p></div><time>ayer</time></div>
+  <div class="v-a"><i></i><div><b>Módulo 4: germinó.</b><p>La semilla de gelato brotó a los 4 días. Empieza la cuenta de la fase vegetativa.</p></div><time>lun</time></div>
+ </div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-on v-t3">Alertas</div><div class="v-t4">Automático</div></div>
+</div></div><figcaption>alertas</figcaption></figure>
+    <figure class="shot4 vapp"><div class="v-scr-w" aria-hidden="true"><div class="v-scr">
+ <div class="v-sb"><span>9:41</span><span>●●● <i></i></span></div>
+ <div class="v-hd"><div><div class="v-h1">Automático</div><small>el sistema decide dentro de tus límites</small></div></div>
+ <div class="v-auto"><div><b>Cultivo automático</b><small>Luz, riego, aire y fases gestionadas por módulo. Cada decisión queda registrada y explicada.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-h2">Reglas activas</div>
+ <div class="v-rule"><div><b>Avisar cuando esté lista</b><small>Notificación y resumen al cerrar la floración.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-rule"><div><b>Puerta abierta → luz al 20 %</b><small>Y riego en pausa hasta que se cierre.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-rule"><div><b>Fuga o caudal anómalo → cerrar válvula</b><small>Regla fija de seguridad. No se puede desactivar.</small></div><div class="v-tg v-on" style="opacity:.5"></div></div>
+ <div class="v-rule"><div><b>Modo silencio 23:00 – 7:00</b><small>Ventiladores al mínimo compatible con tu rango.</small></div><div class="v-tg"></div></div>
+ <div class="v-h2">Explicaciones</div>
+ <div class="v-rule"><div><b>La IA explica cada ajuste</b><small>Qué midió, qué cambió y por qué. Siempre puedes revertirlo.</small></div><div class="v-tg v-on"></div></div>
+ <div class="v-tab"><div class="v-t1">Inicio</div><div class="v-t2">Módulos</div><div class="v-t3">Alertas</div><div class="v-on v-t4">Automático</div></div>
+</div></div><figcaption>automático</figcaption></figure>
+   </div>
+  </div>
+  <p class="small" style="margin-top:28px;max-width:70ch">Pantallas de la app en prototipo. Los datos son ilustrativos. La IA ordena, explica y ejecuta tus reglas; no promete resultados ni publica instrucciones de cultivo.</p>
+ </div>
+</section>
+
+<section class="ch glass" id="objeto" aria-labelledby="t-glass">
+ <div class="pin">
+  <img class="on" src="img/glass-pdlc.webp" srcset="img/glass-pdlc.webp 1040w, img/glassw-pdlc.webp 1920w" sizes="(max-width:860px) 1040px, 1920px" data-w="img/glassw-pdlc.webp" width="1040" height="1300" alt="VERDRALUX Four con el vidrio translúcido, iluminado desde dentro." loading="lazy">
+  <img src="img/glass-clear.webp" srcset="img/glass-clear.webp 1040w, img/glassw-clear.webp 1920w" sizes="(max-width:860px) 1040px, 1920px" data-w="img/glassw-clear.webp" width="1040" height="1300" alt="VERDRALUX Four con el vidrio transparente." loading="lazy">
+  <img src="img/glass-dark.webp" srcset="img/glass-dark.webp 1040w, img/glassw-dark.webp 1920w" sizes="(max-width:860px) 1040px, 1920px" data-w="img/glassw-dark.webp" width="1040" height="1300" alt="VERDRALUX Four con el vidrio oscuro." loading="lazy">
+  <div class="lbl"><p class="kick">04 · el objeto</p></div>
+  <div class="ui">
+   <div><h2 id="t-glass">tres estados. <em id="gname">translúcido.</em></h2><p class="lede" id="gdesc" style="margin-top:18px">La luz atraviesa. La vista, no. El estado de todos los días.</p></div>
+   <div class="st" id="gst"><div class="on"><i></i>translúcido</div><div><i></i>transparente</div><div><i></i>oscuro</div></div>
+  </div>
+ </div>
+ <div class="space" aria-hidden="true"></div>
+</section>
+
+<section class="ch det" aria-label="Detalles">
+ <div class="wrap">
+  <div class="why rv"><p class="kick">por qué un mueble y no un armario</p><div class="cols"><p class="lede big">Un electrodoméstico se esconde. Un mueble se elige. VERDRALUX Four tiene proporciones de armario, 166 × 144 × 210 cm de referencia, postes de aluminio anodizado de 25 × 25 mm y vidrio conmutable en tres estados: translúcido para el día a día, transparente para enseñarlo, oscuro para la noche.</p><div><p class="lede">Todo lo técnico vive fuera de la vista: cajas IP65 en la corona, pantalla táctil de 10,1 pulgadas en el zócalo, filtro de carbón y ventiladores EC de 24 V. Las puertas llevan pivote oculto y cierre magnético.</p><p class="lede">Y lo que no se ve también cuenta: bandeja de contención integral, seis sensores de fuga y reglas de seguridad que no se pueden apagar. Un objeto para la sala tiene que ser, antes que nada, uno con el que puedas dormir tranquilo.</p></div></div></div>
+  <div class="g">
+   <figure class="i1 img rv"><img src="img/ph-socket.webp" srcset="img/ph-socket-1000.webp 1000w, img/ph-socket.webp 1536w" sizes="(max-width:860px) 100vw, 33vw" width="1536" height="1024" loading="lazy" alt="Dos dedos colocan una cápsula de aluminio cepillado en un alojamiento con un anillo de luz lima."><figcaption class="cap"><b>Alojamiento de cápsula</b><span>anillo de estado · lectura al colocar</span></figcaption></figure>
+   <figure class="i2 img rv"><img src="img/ph-gota.webp" srcset="img/ph-gota-1000.webp 1000w, img/ph-gota.webp 1536w" sizes="(max-width:860px) 100vw, 33vw" width="1536" height="1024" loading="lazy" alt="Gota de agua sobre una hoja de cannabis en primer plano, fondo negro."><figcaption class="cap"><b>Riego por módulo</b><span>bomba de 24 V · caudalímetro · válvula</span></figcaption></figure>
+   <figure class="i3 img rv"><img src="img/ph-planta.webp" srcset="img/ph-planta-1000.webp 1000w, img/ph-planta.webp 1024w" sizes="(max-width:860px) 100vw, 33vw" width="1024" height="1280" loading="lazy" style="object-position:50% 45%" alt="Planta joven en maceta blanca dentro de un módulo claro iluminado por una barra LED."><figcaption class="cap"><b>Módulo, día 27</b><span>6 barras LED · altura regulable</span></figcaption></figure>
+   <div class="spec rv">
+    <div><b>4<small>módulos</small></b><span>medición y control individual, ampliable a 8</span></div>
+    <div><b>60<small>× 60 cm</small></b><span>de planta por módulo, ≈ 150 cm libres</span></div>
+    <div><b>90<small>L</small></b><span>depósito con sensor de nivel y bandeja de contención</span></div>
+    <div><b>6<small>sensores</small></b><span>de fuga, más luz, temperatura y humedad por módulo</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch fin" aria-labelledby="t-fin">
+ <div class="wrap">
+  <div class="chh"><div class="num">05</div><div class="t"><p class="kick">acabados</p><h2 id="t-fin" class="split">grafito, blanco <em>o titanio.</em></h2></div></div>
+  <div class="row">
+   <figure class="rv"><div class="img"><img src="img/fin-grafito.webp" width="1040" height="1300" loading="lazy" alt="VERDRALUX Four en acabado grafito."></div><div class="sw"><i style="background:#1A1B1D"></i>grafito</div></figure>
+   <figure class="rv"><div class="img"><img src="img/fin-blanco.webp" width="1040" height="1300" loading="lazy" alt="VERDRALUX Four en acabado blanco."></div><div class="sw"><i style="background:#E6E4DF"></i>blanco</div></figure>
+   <figure class="rv"><div class="img"><img src="img/fin-titanio.webp" width="1040" height="1300" loading="lazy" alt="VERDRALUX Four en acabado titanio."></div><div class="sw"><i style="background:#8E9196"></i>titanio</div></figure>
+  </div>
+  <p class="small" style="margin-top:24px">Renders del CAD rev. B con plantas fotográficas generadas con IA. Corona y zócalo en el acabado elegido; vidrio y perfiles de aluminio en todos. Acabados de serie <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</p>
+ </div>
+</section>
+
+<section class="ch caps" id="capsulas" aria-labelledby="t-cap">
+ <div class="wrap"><div class="chh"><div class="num">06</div><div class="t"><p class="kick">cápsulas</p><h2 id="t-cap" class="split">cuatro series. <em>un gesto.</em></h2><p class="lede">Las cápsulas se venden vacías, sin semilla: tú colocas la que hayas conseguido legalmente donde vives. Las cuatro series de abajo son un concepto de etiqueta con las variedades más vendidas de 2025 en EE. UU., pensado para mercados donde vender semillas sea legal. Hoy no están a la venta.</p></div></div></div>
+ <div class="track" id="track">
+  <a class="card" href="blue-dream.html" style="--c:#4D9FFF"><div class="img"><img src="img/frasco-0.webp" width="1200" height="960" loading="lazy" alt="Frasco negro de blue dream con banda azul."></div><span class="go">↗</span><div class="b"><div class="h"><h3>blue dream</h3><span class="s">serie 01 · blue razz</span></div><p>Híbrida, dominancia sativa. Blueberry × Haze. La más vendida de 2025 en EE. UU. y California.</p><div class="dat"><div><b>21 %</b>THC ref.</div><div><b>0 %</b>CBD ref.</div><div><b>mirceno</b>terpeno</div></div></div></a>
+  <a class="card" href="sour-diesel.html" style="--c:#FFD23F"><div class="img"><img src="img/frasco-1.webp" width="1200" height="960" loading="lazy" alt="Frasco negro de sour diesel con banda amarilla."></div><span class="go">↗</span><div class="b"><div class="h"><h3>sour diesel</h3><span class="s">serie 02 · limón</span></div><p>Híbrida, perfil sativa. Chemdawg × Super Skunk. Un clásico que volvió al top 5 en 2025.</p><div class="dat"><div><b>19 %</b>THC ref.</div><div><b>0 %</b>CBD ref.</div><div><b>cariofileno</b>terpeno</div></div></div></a>
+  <a class="card" href="wedding-cake.html" style="--c:#FF7AB6"><div class="img"><img src="img/frasco-2.webp" width="1200" height="960" loading="lazy" alt="Frasco negro de wedding cake con banda rosa."></div><span class="go">↗</span><div class="b"><div class="h"><h3>wedding cake</h3><span class="s">serie 03 · fresas con crema</span></div><p>Híbrida, dominancia índica. Triangle Kush × Animal Mints. Tercera más vendida de 2025.</p><div class="dat"><div><b>24 %</b>THC ref.</div><div><b>1 %</b>CBG ref.</div><div><b>cariofileno</b>terpeno</div></div></div></a>
+  <a class="card" href="gelato.html" style="--c:#E8C98A"><div class="img"><img src="img/frasco-3.webp" width="1200" height="960" loading="lazy" alt="Frasco negro de gelato con banda arena."></div><span class="go">↗</span><div class="b"><div class="h"><h3>gelato</h3><span class="s">serie 04 · mazapán</span></div><p>Híbrida equilibrada. Sunset Sherbet × Thin Mint GSC. Tercera en ventas en California en 2025.</p><div class="dat"><div><b>21 %</b>THC ref.</div><div><b>0 %</b>CBD ref.</div><div><b>limoneno</b>terpeno</div></div></div></a>
+  <div class="card wide"><div class="img"><img src="img/linea.webp" width="2000" height="1100" loading="lazy" alt="Cuatro bolsas negras die-cut con colgador y sus frascos, una por variedad."></div><div class="b"><div class="h"><h3>la línea</h3><span class="s">bolsa die-cut · frasco · etiqueta completa</span></div><p>Listas para el estante: símbolo de cannabis, identidad, contenido neto, cannabinoides, advertencia, lote y licencia.</p></div></div>
+ </div>
+ <div class="wrap">
+  <div class="pack">
+   <figure class="img rv"><img src="img/ph-manos.webp" srcset="img/ph-manos-1000.webp 1000w, img/ph-manos.webp 1024w" sizes="(max-width:860px) 100vw, 50vw" width="1024" height="1280" loading="lazy" style="object-position:50% 40%" alt="Dos manos sostienen un frasco negro con tapa azul."><figcaption class="cap"><b>Frasco de aluminio</b><span>tapa en el color de la serie</span></figcaption></figure>
+   <figure class="img rv"><img src="img/bolsa.webp" width="1600" height="1200" loading="lazy" alt="Bolsa negra die-cut de blue dream con dos frascos."><figcaption class="cap"><b>Bolsa die-cut</b><span>con colgador · reverso con advertencias</span></figcaption></figure>
+  </div>
+  <p class="small note">Ranking 2025: Headset vía Cannabis Business Times (California) y Leafly (EE. UU.). THC, terpenos y linaje: fichas de variedad de Leafly, valores medios de referencia que varían según cultivo y lote. Los nombres de variedad son de uso común en el sector y pueden estar sujetos a derechos de terceros. No vendemos semillas. Contenido de la cápsula vacía y disponibilidad por país <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>. Solo para adultos. No publicamos instrucciones de cultivo.</p>
+ </div>
+</section>
+
+
+<section class="ch trust" id="ficha" aria-labelledby="t-trust">
+ <div class="wrap">
+  <div class="chh"><div class="num">08</div><div class="t"><p class="kick">confianza</p><h2 id="t-trust" class="split">lo que prometemos, <em>lo demostraremos.</em></h2></div></div>
+  <div class="g">
+   <div class="c rv"><b>Seguridad primero</b><p>Reglas fijas ante puerta abierta, fuga, caudal anómalo o depósito bajo. Bandeja de contención integral y seis sensores de fuga. Ensayos y certificaciones <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</p></div>
+   <div class="c rv"><b>Local primero</b><p>Las decisiones se toman en el equipo. La nube solo sincroniza la app y el historial. Política de datos <span class="tbd" data-alt="por publicar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</p></div>
+   <div class="c rv"><b>Solo adultos, dentro de la ley</b><p>Comunicación y venta dirigidas a mayores de edad. El uso con cannabis solo está previsto donde la ley lo permita; cumplirla es responsabilidad de cada persona. No publicamos instrucciones de cultivo ni prometemos resultados.</p></div>
+  </div>
+  <div class="legal rv">VERDRALUX Four es un concepto en desarrollo avanzado. Antes de fabricarse o venderse requiere revisión eléctrica, normativa y de propiedad industrial. Las pantallas de la app son un prototipo y los datos, ilustrativos.</div>
+  <div class="ficha">
+   <div><p class="kick">ficha técnica · CAD rev. B</p>
+    <dl>
+     <div><dt>Módulos</dt><dd>4 en planta 2 × 2, ampliable a 8 con un segundo bloque.</dd></div>
+     <div><dt>Envolvente</dt><dd>166 × 144 × 210 cm de referencia. Medidas finales <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</dd></div>
+     <div><dt>Estructura</dt><dd>Postes de aluminio 25 × 25 mm. Corona y zócalo en grafito, blanco o titanio.</dd></div>
+     <div><dt>Vidrio</dt><dd>Paneles y puertas conmutables en tres estados. Pivote oculto y cierre magnético.</dd></div>
+     <div><dt>Luz y aire</dt><dd>6 barras LED por módulo, altura regulable. 2 ventiladores EC de 24 V, compuerta DN100 por módulo y filtro de carbón.</dd></div>
+     <div><dt>Agua</dt><dd>Depósito ≈ 90 L con sensor de nivel. Bomba de 24 V, caudalímetro y válvula por módulo. 3 dosificadoras.</dd></div>
+     <div><dt>Control</dt><dd>Cajas IP65 en la corona, pantalla táctil 10,1" en el zócalo. App móvil y web.</dd></div>
+     <div><dt>Pendiente</dt><dd>Potencia, consumo, ruido, peso y certificaciones <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</dd></div>
+    </dl>
+    <div class="cta"><a class="btn" id="dlficha" href="ficha-tecnica.pdf" download="VERDRALUX-Four-ficha-tecnica.pdf">descargar ficha (PDF) <span class="ar">↓</span></a></div>
+   </div>
+   <div>
+    <p class="kick">en 3d</p>
+    <p class="lede">El modelo de ingeniería, tal cual. Cambia el vidrio y separa las piezas para ver dónde vive cada sistema.</p>
+    <div class="viewer rv"><div id="v3d"></div><div class="vload" id="vload">Cargando modelo 3D…</div>
+     <div class="vtools"><div class="seg" role="group" aria-label="Vidrio"><button type="button" data-g="pdlc" aria-pressed="true">Translúcido</button><button type="button" data-g="clear" aria-pressed="false">Transparente</button><button type="button" data-g="dark" aria-pressed="false">Oscuro</button></div><div class="seg" role="group" aria-label="Vista"><button type="button" id="vopen" aria-pressed="false">Separar</button><button type="button" id="vspin" aria-pressed="true">Giro</button></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch faq" id="preguntas" aria-labelledby="t-faq">
+ <div class="wrap">
+  <div class="chh"><div class="num">09</div><div class="t"><p class="kick">preguntas</p><h2 id="t-faq" class="split">respuestas <em>claras.</em></h2></div></div>
+  <details><summary>¿Qué hace exactamente el sistema inteligente?<i></i></summary><div class="a"><p>Mide luz, temperatura, humedad, agua y fase en cada módulo; compara con los rangos que definiste; actúa (ventilación, luz, riego, válvulas) dentro de esos límites y registra cada decisión con su explicación. Te avisa si algo se sale de rango y cuando la planta está lista.</p></div></details>
+  <details><summary>¿Me dice cuándo cosechar?<i></i></summary><div class="a"><p>Te avisa cuando la planta cierra su ciclo de floración según sus sensores y la variedad de la cápsula. La decisión final es tuya. No publicamos instrucciones de cultivo ni calendarios.</p></div></details>
+  <details><summary>¿Se puede usar con cannabis?<i></i></summary><div class="a"><p>Es un equipo para plantas de interior. Su uso con cannabis solo está previsto donde la legislación lo permita y dentro de sus límites. Cada persona es responsable de conocer y cumplir la normativa local.</p></div></details>
+  <details><summary>¿Qué contiene una cápsula?<i></i></summary><div class="a"><p>Ninguna semilla. La cápsula se vende vacía, con su sustrato, y tú colocas la semilla que hayas conseguido legalmente donde vives. Las cuatro series de variedad son un concepto de etiqueta, no un producto a la venta. Sustrato, cantidad por pedido y disponibilidad por país <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>.</p></div></details>
+  <details><summary>¿Funciona si se cae internet?<i></i></summary><div class="a"><p>Sí. Las reglas se ejecutan en el equipo. Sin conexión sigue midiendo y actuando; la app se pone al día al volver.</p></div></details>
+  <details><summary>¿Precio, fecha y países?<i></i></summary><div class="a"><p>Todavía no están cerrados. Se anuncian primero a la lista de espera, antes que en público, y hasta entonces no se cobra nada. Si quieres apartarlo ya, puedes hacer una reserva sin pago. <a href="preventa.html">Qué incluirá la preventa</a>. <span class="tbd" data-alt=""><span class="raw">[DATO POR CONFIRMAR]</span></span></p></div></details>
+ </div>
+</section>
+
+<section class="close" id="lista" aria-labelledby="t-lista">
+ <div class="bg"><img src="img/ph-loft.webp" srcset="img/ph-loft-1000.webp 1000w, img/ph-loft.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Loft de noche con el VERDRALUX Four iluminado y dos plantas de cannabis a la vista."></div>
+ <div class="wrap">
+  <form class="form rv" id="wl" novalidate>
+   <p class="kick">lista de espera</p>
+   <h2 id="t-lista">sé de los primeros <em>en verlo.</em></h2>
+   <p class="lede">Precio, fechas y países, antes de anunciarlos en público. Un solo correo cuando haya algo que contar. Sin ruido.</p>
+   <div class="fld"><label for="f-mail">Correo electrónico</label><input id="f-mail" type="email" autocomplete="email" required></div>
+   <div class="fld"><label for="f-pais">País (opcional)</label><select id="f-pais"><option value="">Elige tu país</option><option>México</option><option>Estados Unidos</option><option>Canadá</option><option>España</option><option>Otro</option></select></div>
+   <label class="chk"><input type="checkbox" id="f-age" required><span>Confirmo que soy mayor de edad en mi país de residencia.</span></label>
+   <label class="chk"><input type="checkbox" id="f-priv" required><span>Acepto recibir comunicaciones y la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
+   <div><button class="btn acc" type="submit">unirme a la lista de espera <span class="ar">→</span></button></div>
+   <p class="fmsg" id="fmsg" role="status">Te escribimos una sola vez, cuando haya precio y fechas. Sin spam. Baja cuando quieras.</p>
+   <p class="fmsg pv-home"><span data-vlx-count-opt><b data-vlx-count="total">—</b> reservas hechas en la preventa.</span> ¿Prefieres apartarlo ya? <a href="preventa.html#reservar">Reserva sin pago →</a></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="9" height="9" rx="1.5" fill="currentColor"/><rect x="11" width="9" height="9" rx="1.5" fill="currentColor"/><rect y="11" width="9" height="9" rx="1.5" fill="currentColor"/><rect x="11" y="11" width="9" height="9" rx="1.5" fill="currentColor"/></svg>VERDRALUX</a><p class="small" style="margin-top:16px;max-width:36ch">Tú eliges la semilla. Él hace el resto. Cultivo automático en casa, a la vista.</p></div>
+   <div><h4>Producto</h4><ul><li><a href="#casa">La casa</a></li><li><a href="#auto">Automático</a></li><li><a href="#app">La app</a></li><li><a href="#objeto">El objeto</a></li><li><a href="#capsulas">Cápsulas</a></li><li><a href="#ficha">Ficha técnica</a></li><li><a href="preventa.html">Preventa</a></li></ul></div>
+   <div><h4>Contacto</h4><ul><li>Correo <span class="tbd" data-alt="por confirmar"><span class="raw">[POR CONFIRMAR]</span></span></li><li>Prensa y collabs: el mismo correo</li></ul></div>
+   <div><h4>Legal</h4><ul><li><a href="legal.html#aviso">Aviso legal</a></li><li><a href="legal.html#privacidad">Privacidad</a></li><li><a href="legal.html#terminos">Términos</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
+  </div>
+  <div class="bigmark" aria-hidden="true">verdralux</div>
+  <div class="fine">
+   <p>Sitio dirigido exclusivamente a mayores de edad <span class="tbd" data-alt=""><span class="raw">[EDAD MÍNIMA POR MERCADO]</span></span>. VERDRALUX Four es un concepto en desarrollo y no se ofrece a la venta. Los renders provienen del modelo CAD de concepto, con plantas fotográficas generadas con IA y compuestas dentro del mueble; las fotografías de ambientación y detalle están generadas con IA; el diseño final puede cambiar. Nada de esta página es una instrucción de cultivo ni una promesa de resultados.</p>
+   <p>El cultivo de cannabis está prohibido o restringido en muchos países. El uso del equipo con cannabis solo está previsto donde la legislación lo permita, y su cumplimiento es responsabilidad del usuario. Titular del sitio <span class="tbd" data-alt="por confirmar"><span class="raw">[DATO POR CONFIRMAR]</span></span>. © 2026.</p>
+  </div>
+ </div>
+</footer>
+
+<div class="reviewbar" aria-live="polite"><span id="rv-n">Modo revisión</span><button type="button" id="rv-next">Siguiente marcador</button><button type="button" id="rv-off">Salir</button></div>
+
+<dialog class="age" id="age" aria-labelledby="age-t">
+ <div class="in">
+  <p class="kick">VERDRALUX</p>
+  <h2 id="age-t">antes de <em>entrar.</em></h2>
+  <p>Este sitio está dirigido solo a personas mayores de edad en su país de residencia.</p>
+  <div class="row"><button class="btn acc" type="button" id="age-yes">Soy mayor de edad</button><button class="btn" type="button" id="age-no">No lo soy</button></div>
+  <p class="no" id="age-msg">Gracias. Este contenido no está disponible para ti.</p>
+ </div>
+</dialog>
+
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="lib/lenis.min.js" defer></script>
+<script>
+function vlxInit(){
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hasG=!!window.gsap,fine=matchMedia('(pointer:fine)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* cada sección va aislada: si una falla, las demás siguen */
+const run=(name,fn)=>{try{fn()}catch(err){console.warn('[vlx] '+name,err)}};
+/* respaldo: pase lo que pase, a los 3,5 s la página se ve */
+const reveal=()=>{const p=$('#pre');if(p)p.remove();document.body.classList.remove('lock');document.documentElement.classList.add('ready')};
+setTimeout(()=>{reveal();if(!window.__vlxAnim)document.documentElement.classList.add('safe')},3500);
+/* edad */
+run('edad',()=>{const age=$('#age');if(!age)return;
+ if(store.get('vlx-age')!=='ok'&&age.showModal){age.showModal();age.addEventListener('cancel',e=>e.preventDefault());
+  $('#age-yes').onclick=()=>{store.set('vlx-age','ok');age.close()};$('#age-no').onclick=()=>{$('#age-msg').style.display='block';$('#age-yes').disabled=true}}});
+/* preloader: termina cuando la página está cargada (mín. 0,6 s, máx. 2,6 s) */
+run('preloader',()=>{const p=$('#pre'),n=$('#pren');if(!p)return;if(reduce){reveal();return}
+ document.body.classList.add('lock');const t0=performance.now();let loaded=document.readyState==='complete';
+ if(!loaded)addEventListener('load',()=>{loaded=true},{once:true});
+ const tick=()=>{const t=performance.now()-t0;const k=loaded?Math.min(1,t/600):Math.min(.92,t/2200);
+  n.textContent=String(Math.round(100*(1-Math.pow(1-k,3)))).padStart(2,'0');
+  if(k<1&&t<2600)requestAnimationFrame(tick);else{p.classList.add('out');document.body.classList.remove('lock');document.documentElement.classList.add('ready');setTimeout(()=>p.remove(),1100)}};
+ requestAnimationFrame(tick)});
+/* hero video */
+run('video',()=>{const v=$('#herovid');if(!v||v.dataset.off||reduce||innerWidth<=760)return;v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});const p=v.play();if(p&&p.catch)p.catch(()=>{});document.addEventListener('visibilitychange',()=>{document.hidden?v.pause():v.play().catch(()=>{})})});
+/* modo revisión: ?revision o Shift+R */
+run('revision',()=>{const tb=$$('.tbd');let ti=-1;const setReview=on=>{document.body.classList.toggle('review',on);$('#rv-n').textContent=`Modo revisión · ${tb.length} marcadores`};
+ if(/[?&]revision/.test(location.search))setReview(true);
+ addEventListener('keydown',e=>{if(e.key==='R'&&e.shiftKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))setReview(!document.body.classList.contains('review'))});
+ $('#rv-off').onclick=()=>setReview(false);$('#rv-next').onclick=()=>{if(!tb.length)return;ti=(ti+1)%tb.length;const t=tb[ti];const d=t.closest('details');if(d)d.open=true;t.scrollIntoView({block:'center'})}});
+/* nav */
+run('nav',()=>{const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+ $('#burger').onclick=()=>{const o=nav.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+ $$('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')}))});
+/* app: escala de pantallas */
+run('app',()=>{const fitApp=()=>{$$('.v-scr-w').forEach(w=>{const k=w.parentElement.clientWidth/390;w.style.setProperty('--k',k)})};fitApp();addEventListener('resize',fitApp)});
+/* scrollytelling: pasos → pantalla */
+run('pasos',()=>{const scrs=$$('#phone .v-scr-w');const setScr=i=>scrs.forEach((s,k)=>s.classList.toggle('on',k===i));setScr(0);
+ $$('.step').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.step').forEach(x=>x.classList.toggle('on',x===e.target));setScr(+e.target.dataset.s)}}),{rootMargin:'-45% 0px -45% 0px'}).observe(s))});
+/* vidrio fijado */
+run('vidrio',()=>{const sec=$('.glass'),ims=$$('.glass .pin img'),st=$$('#gst div'),nm=$('#gname'),ds=$('#gdesc');
+ const N=[['translúcido.','La luz atraviesa. La vista, no. El estado de todos los días.'],['transparente.','Para mostrarlo como lo que es. Puertas con pivote oculto y cierre magnético.'],['oscuro.','Un volumen sereno que pasa desapercibido. Modo noche automático.']];
+ let cur=0;const set=i=>{if(i===cur)return;cur=i;ims.forEach((im,k)=>im.classList.toggle('on',k===i));st.forEach((d,k)=>d.classList.toggle('on',k===i));nm.textContent=N[i][0];ds.textContent=N[i][1]};
+ const upd=()=>{const r=sec.getBoundingClientRect();const total=sec.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/total));set(p<.34?0:p<.67?1:2)};
+ addEventListener('scroll',upd,{passive:true});upd()});
+/* formulario */
+run('form',()=>{
+$('#wl').addEventListener('submit',async e=>{e.preventDefault();const m=$('#f-mail');const msg=$('#fmsg');const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())&&$('#f-age').checked&&$('#f-priv').checked;
+ if(!ok){msg.textContent='Revisa tu correo y marca las dos casillas para continuar.';return}
+ const btn=e.target.querySelector('button');btn.disabled=true;msg.textContent='Guardando…';
+ try{
+  await window.VLX.form('lista-espera',{email:m.value.trim(),pais:$('#f-pais').value||'',idioma:'es',pagina:location.pathname,mayor_edad:'si',acepta_comunicaciones:'si'});
+  window.VLX.hit('lista');
+  msg.textContent='Listo. Estás en la lista: te escribimos con precio, fechas y países antes de anunciarlos en público.';e.target.reset();
+ }catch(err){msg.textContent='No se pudo guardar ahora. Inténtalo de nuevo en un momento.'}
+ btn.disabled=false;});
+});
+/* titulares */
+function splitLines(el){const html=el.innerHTML;el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+ const words=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(t.trim())words.push({t,em:false,blk:false})})}else{const em=n.tagName==='EM'||!!n.querySelector?.('em');const blk=n.classList&&n.classList.contains('l2');n.textContent.split(/\s+/).filter(Boolean).forEach((t,i)=>words.push({t,em,blk:blk&&i===0}))}});
+ el.innerHTML=words.map(w=>`${w.blk?'<br>':''}<span class="wd" style="display:inline-block">${w.em?'<em>'+w.t+'</em>':w.t}</span>`).join(' ');
+ const lines=[];let top=null;$$('.wd',el);el.querySelectorAll('.wd').forEach(s=>{const t=s.offsetTop;if(t!==top){lines.push([]);top=t}lines[lines.length-1].push(s.outerHTML)});
+ el.innerHTML=lines.map(l=>`<span class="ln" aria-hidden="true"><span>${l.join(' ')}</span></span>`).join('');return el}
+run('anim',()=>{
+const mf=$('#manifest');mf.innerHTML=mf.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.img').forEach(e=>io.observe(e));
+if(!hasG||reduce){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('#manifest .w').forEach(w=>w.classList.add('on'));$$('.split').forEach(e=>e.classList.add('in'));window.__vlxAnim=true;return}
+ gsap.registerPlugin(ScrollTrigger);
+ let lenis=null;if(window.Lenis&&fine){lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-76})}}))}
+ document.fonts.ready.then(()=>{
+  $$('.split').forEach(el=>{splitLines(el);gsap.from(el.querySelectorAll('.ln>span'),{yPercent:110,duration:1.3,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:el,start:'top 88%'}})});
+  ScrollTrigger.refresh()});
+ $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ gsap.fromTo('#heroimg',{scale:1.14},{scale:1,duration:2.6,ease:'expo.out',delay:.9});
+ gsap.to('.hero .bg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero .wrap',{yPercent:-10,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'40% top',end:'bottom top',scrub:true}});
+ $$('.mani .bg img,.close .bg img').forEach(im=>gsap.fromTo(im,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:im.closest('section'),start:'top bottom',end:'bottom top',scrub:true}}));
+ $$('.house .img img,.det .img img,.pack .img img').forEach(im=>gsap.fromTo(im,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ const ws=$$('#manifest .w');ScrollTrigger.create({trigger:'#manifest',start:'top 75%',end:'bottom 40%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}});
+ $$('.chh .num').forEach(el=>gsap.from(el,{xPercent:-30,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ $$('.spec b').forEach(el=>{const m=el.firstChild;const to=parseFloat(m.textContent);if(isNaN(to))return;const o={v:0};ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:1.6,ease:'power3.out',onUpdate:()=>m.textContent=Math.round(o.v)})})});
+ /* cápsulas: scroll horizontal fijado en escritorio */
+ const tr=$('#track');
+ ScrollTrigger.matchMedia({'(min-width:861px)':()=>{const dist=()=>tr.scrollWidth-innerWidth+40;
+   gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:tr,start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}})},
+  '(max-width:860px)':()=>{tr.style.overflowX='auto';tr.style.scrollSnapType='x mandatory';tr.style.paddingRight='var(--gut)';$$('.card',tr).forEach(c=>c.style.scrollSnapAlign='start')}});
+ window.__vlxAnim=true;
+});
+/* visor 3D diferido */
+run('visor3d',()=>{let v3=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!v3){v3=true;o.disconnect();load3d()}},{rootMargin:'400px'}).observe($('#v3d'))});
+function addScript(src){return new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.body.appendChild(s)})}
+async function load3d(){
+ try{await addScript('lib/three.min.js');await addScript('lib/OrbitControls.js');var D=await (await fetch('model.json')).json()}catch(e){$('#vload').textContent='No se pudo cargar el visor 3D.';return}
+ const view=$('#v3d');let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#vload').textContent='Tu navegador no admite WebGL.';return}
+ ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;view.appendChild(ren.domElement);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,10,60000);cam.up.set(0,0,1);
+ const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.5;ctl.maxPolarAngle=Math.PI*.54;
+ scene.add(new THREE.HemisphereLight(0xfffaf0,0xb8b4aa,.9));const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(-3000,-4000,6000);scene.add(k);const f=new THREE.DirectionalLight(0xffffff,.35);f.position.set(4000,3000,2000);scene.add(f);
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(1400,64),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.07}));sh.position.set(657,657,-2);scene.add(sh);
+ const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+ const COL={black:0x1a1b1d,graphite:0x1a1b1d,alu:0xc3c6ca,steel:0xb7babe,white:0xe6e4df,pp:0xdcdbd7,glass:0xe8eef0,pdlc:0xf3f3f3,spd:0x111315,green:0x2e3a33,hose:0x9aa39d,accent:0x7fa08b,sensor:0xd6d6d6,carbon:0x333333,screen:0x0b0c0d,warm:0xffe2b0,led:0xfff6e0};
+ const parts={},meshes=[];
+ for(const p of D.parts){if(p.group==='secado')continue;const isAlu=p.color==='alu'||p.color==='steel'||p.pn==='VLXB-100';
+  const m=new THREE.MeshStandardMaterial({color:COL[isAlu?'alu':p.color]||0xdddddd,roughness:isAlu?.32:.5,metalness:isAlu?.75:.05,transparent:p.opacity<1,opacity:p.opacity,side:THREE.DoubleSide});
+  if(p.color==='led'||p.color==='accent'||p.color==='warm'){m.emissive=new THREE.Color(COL[p.color]);m.emissiveIntensity=.6}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(b64(p.mesh.p,Float32Array),3));g.setIndex(new THREE.BufferAttribute(b64(p.mesh.i,Uint32Array),1));g.computeVertexNormals();
+  parts[p.pn]={m};for(const it of p.inst){const o=new THREE.Mesh(g,m);o.matrixAutoUpdate=false;o.userData={b:new THREE.Matrix4().fromArray(it.m),e:it.e};scene.add(o);meshes.push(o)}}
+ let ex=0,exT=0;const place=()=>{for(const o of meshes){const u=o.userData;o.matrix.copy(u.b);o.matrix.elements[12]+=u.e[0]*ex;o.matrix.elements[13]+=u.e[1]*ex;o.matrix.elements[14]+=u.e[2]*ex;o.matrixWorldNeedsUpdate=true}};place();
+ const GL=['VLXB-300','VLXB-301','VLXB-310'];
+ const glass=md=>GL.forEach(pn=>{const m=parts[pn].m;m.transparent=true;m.color.setHex(md==='clear'?0xe8eef0:md==='pdlc'?0xf4f4f4:0x101214);m.opacity=md==='clear'?.16:md==='pdlc'?.88:.96;m.depthWrite=md!=='clear'});glass('pdlc');
+ $$('[data-g]').forEach(b=>b.onclick=()=>{glass(b.dataset.g);$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#vopen').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);exT=on?1:0;if(on)glass('clear')};
+ $('#vspin').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);ctl.autoRotate=on};
+ const C=new THREE.Vector3(657,657,1000);
+ const size=()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=7600*Math.max(1,Math.pow(1/cam.aspect,.8));cam.position.copy(C.clone().add(new THREE.Vector3(-1,-1.6,.75).normalize().multiplyScalar(d)));ctl.target.copy(C);ctl.maxDistance=d*1.6;ctl.minDistance=1600};
+ new ResizeObserver(size).observe(view);size();
+ let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(view);$('#vload').remove();
+ (function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;if(Math.abs(exT-ex)>.001){ex+=(exT-ex)*(reduce?1:.07);place()}ctl.update();ren.render(scene,cam)})();
+}
+(function(){if(!window.claude||typeof window.claude.use!=='function')return;document.querySelectorAll('#dlficha,[data-dl]').forEach(a=>{
+a.addEventListener('click',async e=>{e.preventDefault();const ar=a.querySelector('.ar');try{const dl=await window.claude.use('downloads');if(!dl){ar.textContent='·';return}
+ar.textContent='…';const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dl.save({filename:a.getAttribute('download')||'VERDRALUX.pdf',data:b});ar.textContent='✓';setTimeout(()=>ar.textContent='↓',2500)}catch(err){ar.textContent='↓'}})});})();
+
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vlxInit);else vlxInit();
+</script>
+<script src="lib/vlx-net.js" defer></script><script src="lib/contador.js" defer></script><script src="lib/asesor.js" defer></script>
+<script src="lib/proceso.js" defer></script>
+</body>
+</html>

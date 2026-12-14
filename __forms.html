@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>formularios</title></head>
+<body>
+<!-- Copia estática de los formularios para que Netlify Forms los detecte. Los formularios reales se envían por JS desde index/en/preventa. -->
+<form name="lista-espera" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="email" type="email"><input name="pais"><input name="idioma"><input name="pagina">
+  <input name="mayor_edad"><input name="acepta_comunicaciones">
+</form>
+<form name="reserva" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="nombre"><input name="email" type="email"><input name="pais"><input name="acabado">
+  <input name="idioma"><input name="mayor_edad"><input name="acepta_condiciones"><input name="acepta_privacidad"><input name="id_reserva">
+</form>
+<form name="reserva-cancelada" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="id_reserva"><input name="email" type="email"><input name="acabado"><input name="idioma">
+</form>
+</body></html>

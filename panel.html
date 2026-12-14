@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VERDRALUX · panel</title>
+<style>
+body{margin:0;background:#0b0b0b;color:#eee;font:15px/1.5 system-ui,sans-serif;padding:24px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}p{color:#9a9a9a;margin:0 0 18px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 22px}
+.k div{border:1px solid #2a2a2a;border-radius:12px;padding:14px}.k b{display:block;font-size:28px;color:#C7F03C}.k span{color:#9a9a9a;font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid #222;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#9a9a9a;font-weight:500;font-size:13px}
+.err{color:#ff7a5c}small{color:#777}
+</style></head><body>
+<h1>VERDRALUX · visitas y reservas</h1>
+<p>Datos sin cookies. «Visitantes» cuenta navegadores distintos por día. Los datos de cada reserva (nombre, correo) están en Netlify, pestaña Forms.</p>
+<div id="out">Cargando…</div>
+<script>
+(async function(){
+const out=document.getElementById('out');
+const q=new URLSearchParams(location.search);let k=q.get('k')||localStorage.getItem('vlx-k');
+if(!k){out.innerHTML='<span class="err">Falta la clave: abre el enlace del panel completo (termina en ?k=…).</span>';return}
+localStorage.setItem('vlx-k',k);
+const r=await fetch('/api/stats?k='+encodeURIComponent(k),{cache:'no-store'});
+if(!r.ok){out.innerHTML='<span class="err">Clave incorrecta.</span>';localStorage.removeItem('vlx-k');return}
+const d=await r.json();const D=d.dias;
+const sum=f=>D.reduce((a,x)=>a+(x[f]||0),0);
+const vis=sum('visitantes'),res=sum('reservas'),wl=sum('lista');
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+' %':'—';
+const top=f=>{const m={};D.forEach(x=>Object.entries(x[f]||{}).forEach(([a,n])=>m[a]=(m[a]||0)+n));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
+const list=a=>a.length?a.map(([x,n])=>`${x} · ${n}`).join('<br>'):'<small>sin datos</small>';
+out.innerHTML=`<div class="k">
+<div><b>${vis}</b><span>visitantes (total)</span></div>
+<div><b>${sum('vistas')}</b><span>páginas vistas</span></div>
+<div><b>${res}</b><span>reservas nuevas</span></div>
+<div><b>${pct(res,vis)}</b><span>reservas por visitante</span></div>
+<div><b>${wl}</b><span>altas en lista de espera</span></div>
+<div><b>${d.conteo.total}</b><span>reservas activas hoy (grafito ${d.conteo.grafito} · blanco ${d.conteo.blanco} · titanio ${d.conteo.titanio})</span></div>
+</div>
+<table><tr><th>Día</th><th>Visitantes</th><th>Vistas</th><th>Lista</th><th>Reservas</th><th>Cancel.</th><th>Reservas / visitante</th></tr>
+${D.map(x=>`<tr><td>${x.dia}</td><td>${x.visitantes}</td><td>${x.vistas}</td><td>${x.lista}</td><td>${x.reservas}</td><td>${x.cancelaciones}</td><td>${pct(x.reservas,x.visitantes)}</td></tr>`).join('')||'<tr><td colspan=7><small>Aún no hay visitas.</small></td></tr>'}
+</table>
+<div class="k" style="margin-top:22px"><div><span>De dónde llegan</span><br>${list(top('origen'))}</div><div><span>Campañas (utm_source)</span><br>${list(top('utm'))}</div><div><span>Páginas</span><br>${list(top('paginas'))}</div></div>`;
+})();
+</script></body></html>
