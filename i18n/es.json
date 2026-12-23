@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "lang": "es",
+  "note": "Textos de origen. Los elementos con data-i18n llevan estas claves."
+ },
+ "nav.product": "Producto",
+ "nav.how": "Cómo funciona",
+ "nav.app": "App e IA",
+ "nav.faq": "Preguntas frecuentes",
+ "nav.cta": "Unirme a la lista de espera",
+ "hero.kicker": "Presentamos VERDRALUX Four",
+ "hero.title": "Cuatro climas. Un solo objeto.",
+ "hero.sub": "Un sistema doméstico para adultos con cuatro módulos que se miden y se controlan por separado, cápsulas que el equipo reconoce al colocarlas y una app que te deja ver y decidir cada detalle.",
+ "hero.cta1": "Unirme a la lista de espera  →",
+ "hero.cta2": "Ver cómo funciona",
+ "idea.kicker": "La idea",
+ "idea.title": "Un mueble que piensa en cuatro.",
+ "how.kicker": "Cómo funciona",
+ "how.title": "De la cápsula a la pantalla, en cuatro gestos.",
+ "prod.kicker": "El producto",
+ "prod.title": "La técnica, fuera de la vista.",
+ "app.kicker": "App e inteligencia artificial",
+ "app.title": "Todo a la vista. Nada decidido por ti.",
+ "home.kicker": "Diseño en casa",
+ "home.title": "Pensado para el salón, no para el trastero.",
+ "trust.kicker": "Confianza y responsabilidad",
+ "trust.title": "Lo que prometemos, lo podremos demostrar.",
+ "faq.kicker": "Preguntas frecuentes",
+ "faq.title": "Respuestas claras, también cuando aún no las tenemos.",
+ "close.kicker": "Lista de espera",
+ "close.title": "Sé de los primeros en verlo en persona."
+}

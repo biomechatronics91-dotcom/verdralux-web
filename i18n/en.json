@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "lang": "en",
+  "status": "Pendiente de traducción"
+ },
+ "nav.product": "",
+ "nav.how": "",
+ "nav.app": "",
+ "nav.faq": "",
+ "nav.cta": "",
+ "hero.kicker": "",
+ "hero.title": "",
+ "hero.sub": "",
+ "hero.cta1": "",
+ "hero.cta2": "",
+ "idea.kicker": "",
+ "idea.title": "",
+ "how.kicker": "",
+ "how.title": "",
+ "prod.kicker": "",
+ "prod.title": "",
+ "app.kicker": "",
+ "app.title": "",
+ "home.kicker": "",
+ "home.title": "",
+ "trust.kicker": "",
+ "trust.title": "",
+ "faq.kicker": "",
+ "faq.title": "",
+ "close.kicker": "",
+ "close.title": ""
+}
