@@ -173,6 +173,8 @@ async function conversar(messages, lang, pagina, enviar) {
       const r = await ejecutar(b, acciones, uso);
       resultados.push({ type: "tool_result", tool_use_id: b.id, content: r.content, ...(r.is_error ? { is_error: true } : {}) });
     }
+    // si ya respondió y solo mostró un botón o formulario, otra vuelta repetiría el mensaje
+    if (huboTexto && llamadas.every((b, i) => b.name !== "contar_reservas" && !resultados[i].is_error)) break;
     messages.push({ role: "user", content: resultados });
     if (huboTexto) enviar({ t: "\n\n" });
     huboTexto = false;
