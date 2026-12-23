@@ -30,6 +30,7 @@ async function hit(req) {
   const st = store();
   await bump(st, "dia/" + day(), (d) => {
     if (b.e === "lista") inc(d, "lista");
+    else if (b.e === "lead-asesor") inc(d, "ia_leads");
     else {
       d.vistas++; if (b.n) d.visitantes++;
       inc(d.paginas, clip(b.p, 60) || "/");
@@ -98,4 +99,4 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/*" };
+export const config = { path: ["/api/hit", "/api/count", "/api/reserva", "/api/stats"] };

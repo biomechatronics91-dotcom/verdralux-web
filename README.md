@@ -19,6 +19,7 @@ Reservas, lista de espera, contador y `panel.html` usan formularios y funciones 
 | `preventa*.html`, `legal*.html` | Preventa y avisos legales |
 | `blue-dream.html`, `gelato.html`, `sour-diesel.html`, `wedding-cake.html` | Series de cápsulas |
 | `img/`, `fonts/`, `lib/`, `model.json` | Recursos y visor 3D |
+| `lib/asesor.js`, `netlify/functions/asesor/` | Agente de ventas: chat y función con IA. Datos y límites que usa: `conocimiento.mjs`. Topes: variables `VLX_TOPE_DIA` (40) y `VLX_TOPE_MES` (400) |
 | `i18n/` | Textos de la primera versión |
 | `test.sh`, `verify.sh`, `.claude/`, `PROGRESS.md` | Comprobaciones automáticas |
 

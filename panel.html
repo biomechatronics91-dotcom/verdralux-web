@@ -32,10 +32,14 @@ out.innerHTML=`<div class="k">
 <div><b>${res}</b><span>reservas nuevas</span></div>
 <div><b>${pct(res,vis)}</b><span>reservas por visitante</span></div>
 <div><b>${wl}</b><span>altas en lista de espera</span></div>
+<div><b>${sum('ia_mensajes')}</b><span>mensajes al asesor IA</span></div>
+<div><b>${sum('ia_leads')}</b><span>contactos enviados desde el asesor (ver Forms › asesor-contacto)</span></div>
+<div><b>${sum('ia_reserva_mostrada')}</b><span>veces que el asesor llevó a reservar</span></div>
+<div><b>${Math.ceil((sum('ia_entrada')*0.1e-6+sum('ia_cache')*0.01e-6+sum('ia_salida')*0.5e-6)*180)}</b><span>créditos de Netlify gastados por la IA del asesor (estimado con Haiku 5.5; ${sum('ia_bloqueados')} veces pasó a modo guiado por límite)</span></div>
 <div><b>${d.conteo.total}</b><span>reservas activas hoy (grafito ${d.conteo.grafito} · blanco ${d.conteo.blanco} · titanio ${d.conteo.titanio})</span></div>
 </div>
-<table><tr><th>Día</th><th>Visitantes</th><th>Vistas</th><th>Lista</th><th>Reservas</th><th>Cancel.</th><th>Reservas / visitante</th></tr>
-${D.map(x=>`<tr><td>${x.dia}</td><td>${x.visitantes}</td><td>${x.vistas}</td><td>${x.lista}</td><td>${x.reservas}</td><td>${x.cancelaciones}</td><td>${pct(x.reservas,x.visitantes)}</td></tr>`).join('')||'<tr><td colspan=7><small>Aún no hay visitas.</small></td></tr>'}
+<table><tr><th>Día</th><th>Visitantes</th><th>Vistas</th><th>Lista</th><th>Reservas</th><th>Cancel.</th><th>Asesor</th><th>Leads IA</th><th>Reservas / visitante</th></tr>
+${D.map(x=>`<tr><td>${x.dia}</td><td>${x.visitantes}</td><td>${x.vistas}</td><td>${x.lista}</td><td>${x.reservas}</td><td>${x.cancelaciones}</td><td>${x.ia_mensajes||0}</td><td>${x.ia_leads||0}</td><td>${pct(x.reservas,x.visitantes)}</td></tr>`).join('')||'<tr><td colspan=9><small>Aún no hay visitas.</small></td></tr>'}
 </table>
 <div class="k" style="margin-top:22px"><div><span>De dónde llegan</span><br>${list(top('origen'))}</div><div><span>Campañas (utm_source)</span><br>${list(top('utm'))}</div><div><span>Páginas</span><br>${list(top('paginas'))}</div></div>`;
 })();
